@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Etch-a-Sketch – Mirror mode · Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">The Odin Project · JavaScript Basics · Project: Etch-a-Sketch</p>
+    <h1>Etch-a-Sketch <span>draw with the mouse – turn on mirror mode for symmetric pixel art</span></h1>
+
+    <div class="layout">
+      <aside class="panel" aria-label="Controls">
+        <button class="btn" id="sizeBtn" type="button">New grid size</button>
+        <p class="info">Grid: <b id="sizeLabel">16 × 16</b> (<span id="cellCount">256</span> squares)</p>
+
+        <fieldset class="modes">
+          <legend>Mode</legend>
+          <label><input type="radio" name="mode" value="ink" checked> Ink <small>navy</small></label>
+          <label><input type="radio" name="mode" value="random"> Random colours <small>new rgb() every time</small></label>
+          <label><input type="radio" name="mode" value="heat"> Heat <small>+10 % darker each pass</small></label>
+          <label><input type="radio" name="mode" value="erase"> Eraser</label>
+        </fieldset>
+
+        <label class="toggle"><input type="checkbox" id="mirrorToggle"> Mirror mode <small>paints both halves</small></label>
+        <label class="toggle"><input type="checkbox" id="linesToggle" checked> Show grid lines</label>
+        <button class="btn ghost" id="clearBtn" type="button">Clear board</button>
+
+        <div class="legend" aria-label="Heat legend">
+          <span>cold</span><i></i><span>hot</span>
+        </div>
+        <p class="info" id="coverage">Coloured: 0 %</p>
+      </aside>
+
+      <div class="board-wrap">
+        <div id="board" class="board lines" aria-label="Drawing grid"></div>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap foot">Prince Deepak · Web Technologies, ISMA University of Applied Sciences</footer>
+  <script src="script.js"></script>
+</body>
+</html>

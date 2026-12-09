@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Homework for Web Technologies: every class task with the question, my answer, code and output.">
+  <meta name="author" content="Prince Deepak">
+  <title>Homework – Prince Deepak</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c18100'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23220d18'%3EPD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script>try { const t = localStorage.getItem("pd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="side" id="side">
+    <a class="brand" href="index.html" aria-label="Prince Deepak – home"><span>PD</span><b>prince<i>.</i>deepak</b></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html#about" data-n="01">About</a>
+      <a href="index.html#skills" data-n="02">Skills</a>
+      <a href="index.html#activities" data-n="03">Class activities</a>
+      <a href="index.html#projects" data-n="04">Past projects</a>
+      <a href="index.html#odin" data-n="05">Odin Project</a>
+      <a href="homework.html" data-n="06" aria-current="page">Homework</a>
+      <a href="index.html#contact" data-n="07">Contact</a>
+    </nav>
+    <div class="side-foot">
+      <button class="theme-btn" type="button" id="themeBtn">◐ Switch to dark theme</button>
+      <p class="status">open to junior developer roles</p>
+    </div>
+  </aside>
+  <div class="main">
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">Web Technologies · ISMA Riga</p>
+        <h1>Homework</h1>
+        <p class="lead">Every class task as homework: the question, my short answer, a piece of the code and the output. Click a screenshot to open the real page.</p>
+        <nav class="tabs" aria-label="Homework by date"><a href="#hw-16-09">16.09</a><a href="#hw-30-09">30.09</a><a href="#hw-07-10">07.10</a><a href="#hw-14-10">14.10</a><a href="#hw-21-10">21.10</a><a href="#hw-28-10">28.10</a><a href="#hw-11-11">11.11</a></nav>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap hw-list">
+        <article class="card hw" id="hw-16-09">
+          <header class="hw-head"><time datetime="2026-09-16">16.09.2026</time><h2>HTML profile page</h2></header>
+          <div class="hw-grid">
+            <div>
+              <h3>Task</h3><p>Make a web page about yourself using as many different HTML tags as you can, and explain what each tag does.</p>
+              <h3>My answer</h3><p>I made a plain HTML profile with more than 40 different tags – <code>header</code>, <code>nav</code>, <code>dl</code>, a table with <code>tfoot</code>, <code>progress</code>, <code>kbd</code>, <code>samp</code>, <code>var</code>, an inline SVG and more – and a table at the end that explains every tag I used.</p>
+              <h3>Code</h3>
+              <pre><code>&lt;p&gt;When I run it, the output is:
+  &lt;samp&gt;Total with service: 38.50 EUR&lt;/samp&gt;&lt;/p&gt;
+&lt;p&gt;The variable &lt;var&gt;total&lt;/var&gt; holds the sum.&lt;/p&gt;
+&lt;p&gt;C: &lt;progress value=&quot;60&quot; max=&quot;100&quot;&gt;60%&lt;/progress&gt;&lt;/p&gt;</code></pre>
+            </div>
+            <figure class="hw-out">
+              <h3>Output</h3>
+              <a href="tasks/16-09-2026/index.html"><img src="assets/thumbs/t1609.jpg" alt="Screenshot of the result: HTML profile page" width="640" height="400" loading="lazy"></a>
+              <figcaption><a class="link" href="tasks/16-09-2026/index.html">Open the page →</a></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card hw" id="hw-30-09">
+          <header class="hw-head"><time datetime="2026-09-30">30.09.2026</time><h2>About me, education and a topic</h2></header>
+          <div class="hw-grid">
+            <div>
+              <h3>Task</h3><p>Write about yourself and your education with nested lists, and add a coloured section about a topic you like, with pictures and a table.</p>
+              <h3>My answer</h3><p>I used unordered lists with square, disc and circle bullets and ordered lists with Roman numerals and letters, nested two levels deep. My topic is the Kerala Sadya – the banana-leaf feast I grew up with and love as a chef – with five Wikimedia photos and a facts table.</p>
+              <h3>Code</h3>
+              <pre><code>&lt;ol type=&quot;I&quot;&gt;
+  &lt;li&gt;Computer Systems
+    &lt;ol type=&quot;a&quot;&gt;
+      &lt;li&gt;Programming in C&lt;/li&gt;
+      &lt;li&gt;Machine learning with Python&lt;/li&gt;
+      &lt;li&gt;Cyber security&lt;/li&gt;
+    &lt;/ol&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            </div>
+            <figure class="hw-out">
+              <h3>Output</h3>
+              <a href="tasks/30-09-2026/index.html"><img src="assets/thumbs/t3009.jpg" alt="Screenshot of the result: About me, education and a topic" width="640" height="400" loading="lazy"></a>
+              <figcaption><a class="link" href="tasks/30-09-2026/index.html">Open the page →</a></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card hw" id="hw-07-10">
+          <header class="hw-head"><time datetime="2026-10-07">07.10.2026</time><h2>All HTML elements</h2></header>
+          <div class="hw-grid">
+            <div>
+              <h3>Task</h3><p>Go through every element in the MDN HTML reference and show an example of each one.</p>
+              <h3>My answer</h3><p>I built a two-pane element browser: the tags are on the left, grouped by category, and the right side shows my explanation, a live example and the code. It has search, ↑ / ↓ keyboard navigation, a random button and links like <code>#table</code> that open one element directly.</p>
+              <h3>Code</h3>
+              <pre><code>document.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+  if (e.key === &quot;/&quot;) { e.preventDefault(); q.focus(); }
+  if (e.key === &quot;ArrowDown&quot;) step(1);   // next element
+  if (e.key === &quot;ArrowUp&quot;) step(-1);    // previous element
+});</code></pre>
+            </div>
+            <figure class="hw-out">
+              <h3>Output</h3>
+              <a href="tasks/html-elements/index.html"><img src="assets/thumbs/elements.jpg" alt="Screenshot of the result: All HTML elements" width="640" height="400" loading="lazy"></a>
+              <figcaption><a class="link" href="tasks/html-elements/index.html">Open the element browser →</a></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card hw" id="hw-14-10">
+          <header class="hw-head"><time datetime="2026-10-14">14.10.2026</time><h2>Mini projects, a profile site and the Odin presentation</h2></header>
+          <div class="hw-grid">
+            <div>
+              <h3>Task</h3><p>Collect your mini projects into a presentation, present Odin Intermediate HTML & CSS and make a profile page live on GitHub Pages.</p>
+              <h3>My answer</h3><p>I put my three presentations from earlier courses into one Mini Projects deck, made the Odin Intermediate presentation with a speaker script, and built this site with plain HTML, CSS and JavaScript: a sticky top menu, a light and dark theme, skill meters and a contact form that opens your email app.</p>
+              <h3>Code</h3>
+              <pre><code>:root {
+  --bg: #fbf7f4; --ink: #2a1020;
+  --berry: #c2185b; --gold: #e0a100;
+}
+[data-theme=&quot;dark&quot;] {
+  --bg: #1a0d14; --ink: #f6e9ee;
+}</code></pre>
+            </div>
+            <figure class="hw-out">
+              <h3>Output</h3>
+              <a href="index.html"><img src="assets/thumbs/site.jpg" alt="Screenshot of the result: Mini projects, a profile site and the Odin presentation" width="640" height="400" loading="lazy"></a>
+              <figcaption><a class="link" href="index.html">Open the main page →</a></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card hw" id="hw-21-10">
+          <header class="hw-head"><time datetime="2026-10-21">21.10.2026</time><h2>Odin JavaScript: Library and Tic Tac Toe</h2></header>
+          <div class="hw-grid">
+            <div>
+              <h3>Task</h3><p>Study “Organizing Your JavaScript Code” on The Odin Project and build the Library and Tic Tac Toe projects.</p>
+              <h3>My answer</h3><p>The Library stores books made with a constructor; shared methods live on the prototype. Tic Tac Toe uses modules and factory functions, and my extra Bot module plays as O: it wins if it can, blocks if it must, then takes the centre or a corner.</p>
+              <h3>Code</h3>
+              <pre><code>function chooseMove(board, mark) {
+  const other = mark === &quot;X&quot; ? &quot;O&quot; : &quot;X&quot;;
+  const win = finishingMove(board, mark);
+  if (win !== null) return win;          // 1. win now
+  const block = finishingMove(board, other);
+  if (block !== null) return block;      // 2. block
+  if (!board[4]) return 4;               // 3. centre
+  …                                      // 4. corner / any
+}</code></pre>
+            </div>
+            <figure class="hw-out">
+              <h3>Output</h3>
+              <a href="odin-javascript.html"><img src="assets/thumbs/tic-tac-toe.jpg" alt="Screenshot of the result: Odin JavaScript: Library and Tic Tac Toe" width="640" height="400" loading="lazy"></a>
+              <figcaption><a class="link" href="odin-javascript.html">JavaScript course page →</a></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card hw" id="hw-28-10">
+          <header class="hw-head"><time datetime="2026-10-28">28.10.2026</time><h2>Odin Foundations: JavaScript Basics</h2></header>
+          <div class="hw-grid">
+            <div>
+              <h3>Task</h3><p>Complete JavaScript Basics and build Rock Paper Scissors, Etch-a-Sketch and the Calculator.</p>
+              <h3>My answer</h3><p>I wrote notes for 11 lessons and built all three projects. As a C programmer I gave the calculator a binary / hex readout: type 255 and it shows <code>BIN 11111111 · HEX FF</code>.</p>
+              <h3>Code</h3>
+              <pre><code>function showBases() {
+  const n = Number(current);
+  if (!Number.isInteger(n)) return;     // whole numbers only
+  basesEl.textContent =
+    `BIN ${n.toString(2)} · HEX ${n.toString(16).toUpperCase()}`;
+}</code></pre>
+            </div>
+            <figure class="hw-out">
+              <h3>Output</h3>
+              <a href="odin-foundations.html"><img src="assets/thumbs/calculator.jpg" alt="Screenshot of the result: Odin Foundations: JavaScript Basics" width="640" height="400" loading="lazy"></a>
+              <figcaption><a class="link" href="odin-foundations.html">Foundations page →</a></figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="card hw" id="hw-11-11">
+          <header class="hw-head"><time datetime="2026-11-11">11.11.2026</time><h2>Profile upgrade + Advanced HTML &amp; CSS</h2></header>
+          <div class="hw-grid">
+            <div>
+              <h3>Task</h3><p>Update the profile page with all previous tasks: class activities, past projects, the Odin courses with presentations, and homework.</p>
+              <h3>My answer</h3><p>I added the menus from the task, a page for each Odin course with the slides and script, PDF versions of all presentations, and this homework page. I also finished Advanced HTML &amp; CSS with the Homepage and Status Pulse. For the project idea I presented <b>StudyMate AI</b>, a student assistant – <a href="assets/pdf/StudyMate_AI_Project_Idea.pdf">idea document</a> · <a href="assets/pdf/StudyMate_AI_Presentation.pdf">slides</a> · <a href="assets/pdf/StudyMate_AI_Presentation_Script.pdf">script</a>.</p>
+              <h3>Code</h3>
+              <pre><code>/* Status Pulse – a status light that pulses */
+.dot.ok { animation: heartbeat 1.6s ease-out infinite; }
+@keyframes heartbeat {
+  0%   { box-shadow: 0 0 0 0 rgba(224, 161, 0, .6); }
+  70%  { box-shadow: 0 0 0 10px rgba(224, 161, 0, 0); }
+}</code></pre>
+            </div>
+            <figure class="hw-out">
+              <h3>Output</h3>
+              <a href="odin-advanced.html"><img src="assets/thumbs/status-pulse.jpg" alt="Screenshot of the result: Profile upgrade + Advanced HTML &amp; CSS" width="640" height="400" loading="lazy"></a>
+              <figcaption><a class="link" href="odin-advanced.html">Advanced HTML &amp; CSS page →</a></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+    <footer class="foot">
+      <div class="wrap">© 2026 Prince Deepak · Web Technologies, ISMA Riga · plain HTML, CSS and JavaScript · <a href="#main">Back to top ↑</a></div>
+    </footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

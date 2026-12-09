@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 10: CSS Functions – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .fn{width:min(420px,100%);padding:12px;border:1px solid #dad2d5;border-radius:10px}.fn h4{font-size:clamp(1rem,3vw,1.8rem);margin:0 0 6px;color:#db1866}.fn .bar{height:14px;width:calc(100% - 40px);background:hsl(243 75% 59%);border-radius:99px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 10 of 20</p>
+      <h1>CSS Functions</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>CSS functions calculate values for you. calc() mixes units, min() and max() pick the smaller or larger value, and clamp() keeps a value between a minimum and a maximum – very useful for responsive font sizes and widths.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>calc(100% - 2rem) mixes percentages and fixed units.</li>
+        <li>min(600px, 100%) never gets wider than 600px but shrinks on small screens.</li>
+        <li>clamp(1rem, 2.5vw, 2rem): minimum, preferred, maximum.</li>
+        <li>Other functions you already use: rgb(), hsl(), url(), var(), repeat().</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="fn">
+          <h4>clamp() heading – resize the window</h4>
+          <p>This box uses width: min(420px, 100%).</p>
+          <div class="bar"></div>
+          <small>The bar is calc(100% - 40px) wide.</small>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;fn&quot;&gt;
+  &lt;h4&gt;clamp() heading – resize the window&lt;/h4&gt;
+  &lt;p&gt;This box uses width: min(420px, 100%).&lt;/p&gt;
+  &lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;
+  &lt;small&gt;The bar is calc(100% - 40px) wide.&lt;/small&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.fn{width:min(420px,100%);padding:12px;border:1px solid #dad2d5;border-radius:10px}
+.fn h4{font-size:clamp(1rem,3vw,1.8rem);margin:0 0 6px;color:#db1866}
+.fn .bar{height:14px;width:calc(100% - 40px);background:hsl(243 75% 59%);border-radius:99px}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>What does clamp(1rem, 3vw, 1.8rem) do?</summary><p>It uses 3vw but never smaller than 1rem or larger than 1.8rem.</p></details>
+      <details><summary>Why is min(420px, 100%) useful?</summary><p>The box is 420px on big screens and fits the screen on phones without a media query.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../09-positioning/index.html">← Positioning</a><a href="../11-custom-properties/index.html">Custom Properties →</a></nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 9: Positioning – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .pos-card{position:relative;max-width:280px;padding:18px;border:1px solid #dad2d5;border-radius:12px;background:#fff}.pos-card .badge{position:absolute;top:-10px;right:-10px;background:#ab7200;color:#fff;font-size:.75rem;padding:4px 8px;border-radius:99px}.sticky-wrap{height:120px;overflow:auto;border:1px solid #dad2d5;border-radius:8px;margin-top:12px;max-width:280px}.sticky-wrap h5{position:sticky;top:0;margin:0;background:#db1866;color:#fff;padding:6px}.sticky-wrap p{margin:6px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 9 of 20</p>
+      <h1>Positioning</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>The position property controls how an element is placed. Static is the default flow; relative moves an element from its normal place; absolute places it inside the nearest positioned parent; fixed sticks it to the window; sticky sticks it while you scroll inside its parent.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>top, right, bottom and left only work on non-static elements.</li>
+        <li>An absolute element looks for the nearest parent that has position other than static.</li>
+        <li>fixed elements stay in the same place when the page scrolls (e.g. a chat button).</li>
+        <li>z-index changes which positioned element appears on top.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="pos-card">
+          <span class="badge">NEW</span>
+          <strong>Weekly report</strong><br>The badge is absolutely positioned inside this relative card.
+        </div>
+        <div class="sticky-wrap">
+          <h5>Sticky header – scroll me</h5>
+          <p>Row 1</p><p>Row 2</p><p>Row 3</p><p>Row 4</p><p>Row 5</p><p>Row 6</p>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;pos-card&quot;&gt;
+  &lt;span class=&quot;badge&quot;&gt;NEW&lt;/span&gt;
+  &lt;strong&gt;Weekly report&lt;/strong&gt;&lt;br&gt;The badge is absolutely positioned inside this relative card.
+&lt;/div&gt;
+&lt;div class=&quot;sticky-wrap&quot;&gt;
+  &lt;h5&gt;Sticky header – scroll me&lt;/h5&gt;
+  &lt;p&gt;Row 1&lt;/p&gt;&lt;p&gt;Row 2&lt;/p&gt;&lt;p&gt;Row 3&lt;/p&gt;&lt;p&gt;Row 4&lt;/p&gt;&lt;p&gt;Row 5&lt;/p&gt;&lt;p&gt;Row 6&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.pos-card{position:relative;max-width:280px;padding:18px;border:1px solid #dad2d5;border-radius:12px;background:#fff}
+.pos-card .badge{position:absolute;top:-10px;right:-10px;background:#ab7200;color:#fff;font-size:.75rem;padding:4px 8px;border-radius:99px}
+.sticky-wrap{height:120px;overflow:auto;border:1px solid #dad2d5;border-radius:8px;margin-top:12px;max-width:280px}
+.sticky-wrap h5{position:sticky;top:0;margin:0;background:#db1866;color:#fff;padding:6px}
+.sticky-wrap p{margin:6px}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Why does an absolute element sometimes jump to the corner of the page?</summary><p>None of its parents is positioned, so it uses the page itself as the reference.</p></details>
+      <details><summary>Fixed vs sticky?</summary><p>Fixed always stays on the screen; sticky only sticks while its parent is visible.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../08-advanced-selectors/index.html">← Advanced Selectors</a><a href="../10-css-functions/index.html">CSS Functions →</a></nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Basic Holy Grail – Grid exercise – Prince</title>
+  <style>
+    /* Task: header and footer across the top and bottom, a left sidebar,
+       a right sidebar and the main content in the middle – using CSS Grid only. */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", sans-serif; }
+    .container {
+      display: grid;
+      grid-template-columns: 180px 1fr 180px;
+      grid-template-rows: 70px 1fr 60px;
+      grid-template-areas:
+        "header header header"
+        "left   main   right"
+        "footer footer footer";
+      gap: 8px;
+      min-height: 100vh;
+      padding: 8px;
+      background: #f7f3f4;
+    }
+    .container > * { border-radius: 10px; padding: 14px; color: #fff; }
+    .header { grid-area: header; background: #220d18; display: flex; align-items: center; font-size: 1.3rem; font-weight: 700; }
+    .left   { grid-area: left; background: #db1866; }
+    .main   { grid-area: main; background: #fff; color: #220d18; border: 1px solid #ede5e8; }
+    .right  { grid-area: right; background: #91650e; }
+    .footer { grid-area: footer; background: #ab7200; display: flex; align-items: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">Holy Grail Layout</header>
+    <nav class="left">Left sidebar<br><br>• Overview<br>• Reports<br>• Data</nav>
+    <main class="main">
+      <h2>Main content</h2>
+      <p>The "holy grail" is a classic layout: a header, a footer and three columns. With CSS Grid it needs only one container and <code>grid-template-areas</code>.</p>
+    </main>
+    <aside class="right">Right sidebar<br><br>Tips and links</aside>
+    <footer class="footer">Footer – Prince D., 2026</footer>
+  </div>
+</body>
+</html>

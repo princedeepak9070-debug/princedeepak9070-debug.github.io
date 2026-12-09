@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1: Introduction – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .roadmap{display:flex;flex-wrap:wrap;gap:8px}.roadmap span{background:#f6ecef;color:#9c2957;padding:6px 10px;border-radius:99px;font-size:.9rem}.roadmap span.done{background:#db1866;color:#fff}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 1 of 20</p>
+      <h1>Introduction</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>This course builds on Foundations. It goes deeper into CSS (units, selectors, positioning, variables, Grid) and into HTML forms, tables and SVG, and ends with two real projects: a sign-up form and an admin dashboard.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Foundations taught the basics; this course is about writing CSS that scales.</li>
+        <li>Big topics: SVG, tables, CSS units and functions, custom properties, forms and validation, CSS Grid.</li>
+        <li>Each section ends with a project, so the theory is used straight away.</li>
+        <li>Good habit: read MDN when a property is unclear, and test in DevTools.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="roadmap">
+          <span class="done">Foundations</span>
+          <span>Intermediate HTML</span>
+          <span>Advanced CSS</span>
+          <span>Forms</span>
+          <span>Grid</span>
+          <span>Projects</span>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;roadmap&quot;&gt;
+  &lt;span class=&quot;done&quot;&gt;Foundations&lt;/span&gt;
+  &lt;span&gt;Intermediate HTML&lt;/span&gt;
+  &lt;span&gt;Advanced CSS&lt;/span&gt;
+  &lt;span&gt;Forms&lt;/span&gt;
+  &lt;span&gt;Grid&lt;/span&gt;
+  &lt;span&gt;Projects&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.roadmap{display:flex;flex-wrap:wrap;gap:8px}
+.roadmap span{background:#f6ecef;color:#9c2957;padding:6px 10px;border-radius:99px;font-size:.9rem}
+.roadmap span.done{background:#db1866;color:#fff}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>What are the two projects in this course?</summary><p>A Sign-up Form and an Admin Dashboard.</p></details>
+      <details><summary>Which layout system is new in this course?</summary><p>CSS Grid (Flexbox was covered in Foundations).</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../index.html">← All lessons</a><a href="../02-svg/index.html">SVG →</a></nav>
+  </main>
+</body>
+</html>

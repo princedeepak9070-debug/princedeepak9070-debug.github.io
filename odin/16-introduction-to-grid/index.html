@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 16: Introduction to Grid – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .g16{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px}.g16 div{background:#f6ecef;border-radius:8px;padding:14px;text-align:center;font-weight:700;color:#9c2957}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 16 of 20</p>
+      <h1>Introduction to Grid</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>CSS Grid is a two-dimensional layout system: it controls rows and columns at the same time. Flexbox is great for one direction; Grid is great for whole page layouts and card grids.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>display: grid on the container turns its children into grid items.</li>
+        <li>grid-template-columns and grid-template-rows define the tracks.</li>
+        <li>gap sets the space between rows and columns.</li>
+        <li>Flexbox = one dimension (row or column); Grid = two dimensions.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="g16">
+          <div>Q1</div><div>Q2</div><div>Q3</div>
+          <div>Q4</div><div>Total</div><div>Trend</div>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;g16&quot;&gt;
+  &lt;div&gt;Q1&lt;/div&gt;&lt;div&gt;Q2&lt;/div&gt;&lt;div&gt;Q3&lt;/div&gt;
+  &lt;div&gt;Q4&lt;/div&gt;&lt;div&gt;Total&lt;/div&gt;&lt;div&gt;Trend&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.g16{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:420px}
+.g16 div{background:#f6ecef;border-radius:8px;padding:14px;text-align:center;font-weight:700;color:#9c2957}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>When would you choose Grid over Flexbox?</summary><p>When you need to line things up in rows and columns at the same time.</p></details>
+      <details><summary>What does gap replace?</summary><p>Margins between items – gap only adds space between them, not on the outside.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../15-form-validation/index.html">← Form Validation</a><a href="../17-creating-a-grid/index.html">Creating a Grid →</a></nav>
+  </main>
+</body>
+</html>

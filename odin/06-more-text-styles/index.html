@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6: More Text Styles – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .txt h4{font-family:Georgia,serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}.txt .lead{line-height:1.7;font-style:italic}.txt .cut{width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px dashed #aca0a4;padding:4px}.txt .glow{font-weight:800;font-size:1.6rem;color:#db1866;text-shadow:2px 2px 0 #f8efdc}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 6 of 20</p>
+      <h1>More Text Styles</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Text styling goes beyond colour and size: you can load web fonts, set font weight and style, control letter and line spacing, transform case, add text shadows and cut long text with an ellipsis.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>font-family with a fallback stack, e.g. &#x27;Inter&#x27;, Arial, sans-serif.</li>
+        <li>Web fonts come from @font-face or services like Google Fonts.</li>
+        <li>line-height around 1.5 makes body text easier to read.</li>
+        <li>text-overflow: ellipsis needs white-space: nowrap and overflow: hidden.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="txt">
+          <h4>Quarterly insight</h4>
+          <p class="glow">+18%</p>
+          <p class="lead">Cloud servers replaced old office machines for the third quarter in a row.</p>
+          <p class="cut">customer_feedback_october_2026_final_version_v3.xlsx</p>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;txt&quot;&gt;
+  &lt;h4&gt;Quarterly insight&lt;/h4&gt;
+  &lt;p class=&quot;glow&quot;&gt;+18%&lt;/p&gt;
+  &lt;p class=&quot;lead&quot;&gt;Cloud servers replaced old office machines for the third quarter in a row.&lt;/p&gt;
+  &lt;p class=&quot;cut&quot;&gt;customer_feedback_october_2026_final_version_v3.xlsx&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.txt h4{font-family:Georgia,serif;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.txt .lead{line-height:1.7;font-style:italic}
+.txt .cut{width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px dashed #aca0a4;padding:4px}
+.txt .glow{font-weight:800;font-size:1.6rem;color:#db1866;text-shadow:2px 2px 0 #f8efdc}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Why give a list of fonts in font-family?</summary><p>If the first font is not available, the browser uses the next one.</p></details>
+      <details><summary>Which three properties create a &#x27;…&#x27; at the end of long text?</summary><p>white-space: nowrap, overflow: hidden and text-overflow: ellipsis.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../05-css-units/index.html">← CSS Units</a><a href="../07-more-css-properties/index.html">More CSS Properties →</a></nav>
+  </main>
+</body>
+</html>

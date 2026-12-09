@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The second course: SVG, tables, more CSS, forms with validation and CSS Grid – the tools for real layouts.">
+  <meta name="author" content="Prince Deepak">
+  <title>Intermediate HTML &amp; CSS – The Odin Project · Prince Deepak</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c18100'/%3E%3Ctext x='16' y='22' font-size='15' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23220d18'%3EPD%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+  <script>try { const t = localStorage.getItem("pd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="side" id="side">
+    <a class="brand" href="index.html" aria-label="Prince Deepak – home"><span>PD</span><b>prince<i>.</i>deepak</b></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html#about" data-n="01">About</a>
+      <a href="index.html#skills" data-n="02">Skills</a>
+      <a href="index.html#activities" data-n="03">Class activities</a>
+      <a href="index.html#projects" data-n="04">Past projects</a>
+      <a href="index.html#odin" data-n="05" aria-current="page">Odin Project</a>
+      <a href="homework.html" data-n="06">Homework</a>
+      <a href="index.html#contact" data-n="07">Contact</a>
+    </nav>
+    <div class="side-foot">
+      <button class="theme-btn" type="button" id="themeBtn">◐ Switch to dark theme</button>
+      <p class="status">open to junior developer roles</p>
+    </div>
+  </aside>
+  <div class="main">
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow">The Odin Project · Course 2 · presented 14.10.2026</p>
+        <h1>Intermediate HTML &amp; CSS</h1>
+        <p class="lead">The second course: SVG, tables, more CSS, forms with validation and CSS Grid – the tools for real layouts.</p>
+        <dl class="kpis"><div><dt>Lessons</dt><dd>20</dd></div><div><dt>Projects</dt><dd>2</dd></div><div><dt>Exercises</dt><dd>3</dd></div><div><dt>Slides</dt><dd>14</dd></div></dl>
+        <nav class="tabs" aria-label="Odin courses"><a href="odin-foundations.html">Foundations</a><a href="odin-intermediate.html" aria-current="page">Intermediate HTML &amp; CSS</a><a href="odin-javascript.html">JavaScript</a><a href="odin-advanced.html">Advanced HTML &amp; CSS</a></nav>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="about-h">
+      <div class="wrap two-col">
+        <div>
+          <p class="num">01</p>
+          <h2 id="about-h">About the course</h2>
+          <p>Intermediate HTML and CSS takes the basics further. It starts with SVG and tables, then goes deep into CSS – units, functions, custom properties and browser compatibility – and ends with forms and a full section on CSS Grid.</p>
+          <p>I wrote notes for all twenty lessons, each with a live demo and check-yourself questions. My examples use small IT data – server tables, tickets and status cards – and built two projects: CloudDock, a sign-up form, and OpsDesk, an IT admin dashboard.</p>
+        </div>
+        <div class="card covers"><h3>What it covers</h3><ul><li>SVG and tables</li><li>Default styles, CSS units and text styles</li><li>Advanced selectors and positioning</li><li>CSS functions and custom properties</li><li>Browser compatibility</li><li>Frameworks and preprocessors</li><li>Form basics and validation</li><li>CSS Grid: creating, positioning, advanced properties</li><li>Using flexbox and grid together</li></ul></div>
+      </div>
+    </section>
+    <section class="section alt" aria-labelledby="pres-h">
+      <div class="wrap">
+        <p class="num">02</p>
+        <h2 id="pres-h">Presentation</h2>
+        <p class="sub">My presentation of the twenty lessons, the Grid exercises and the two projects.</p>
+        <div class="pres">
+          <object class="pdf" data="assets/pdf/Odin_Presentation.pdf#view=FitH" type="application/pdf" aria-label="Presentation slides (PDF)">
+            <p class="pdf-fallback">Your browser can't show the PDF here. <a href="assets/pdf/Odin_Presentation.pdf">Open the slides as PDF</a>.</p>
+          </object>
+          <div class="card pres-side">
+            <h3>Slides</h3>
+            <a class="btn small" href="assets/pdf/Odin_Presentation.pdf" target="_blank" rel="noopener">View slides (PDF)</a>
+            <a class="btn ghost small" href="assets/decks/Odin_Presentation.pptx" download>Download PowerPoint</a>
+            <h3>Speaker script</h3>
+            <p class="muted">What I say on every slide, with timings – about 9 minutes.</p>
+            <a class="btn ghost small" href="assets/pdf/Odin_Presentation_Script.pdf" target="_blank" rel="noopener">Read the script (PDF)</a>
+            <a class="link" href="assets/scripts/Odin_Presentation_Script.docx" download>Word version ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="work-h">
+      <div class="wrap">
+        <p class="num">03</p>
+        <h2 id="work-h">Practical work</h2>
+        <p class="sub">Everything I built for this course – all of it runs live on this site.</p>
+        <div class="work-grid">
+          <article class="card work-card">
+            <a href="odin/index.html" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/int-notes.jpg" alt="" width="640" height="400" loading="lazy"></a>
+            <div class="work-body">
+              <span class="tag">Notes</span>
+              <h3>All 20 lessons</h3>
+              <p>My notes for every lesson, with a live demo and questions to check myself.</p>
+              <p class="links"><a class="link" href="odin/index.html">Open<span class="sr"> All 20 lessons</span> →</a><a class="link" href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/odin" target="_blank" rel="noopener">Code<span class="sr"> of All 20 lessons</span> ↗</a></p>
+            </div>
+          </article>
+          <article class="card work-card">
+            <a href="odin/projects/sign-up-form/index.html" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/signup.jpg" alt="" width="640" height="400" loading="lazy"></a>
+            <div class="work-body">
+              <span class="tag">Project</span>
+              <h3>Sign-up Form – CloudDock</h3>
+              <p>A split-screen sign-up page with HTML validation and a password match check.</p>
+              <p class="links"><a class="link" href="odin/projects/sign-up-form/index.html">Open<span class="sr"> Sign-up Form – CloudDock</span> →</a><a class="link" href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/odin/projects/sign-up-form" target="_blank" rel="noopener">Code<span class="sr"> of Sign-up Form – CloudDock</span> ↗</a></p>
+            </div>
+          </article>
+          <article class="card work-card">
+            <a href="odin/projects/admin-dashboard/index.html" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/dashboard.jpg" alt="" width="640" height="400" loading="lazy"></a>
+            <div class="work-body">
+              <span class="tag">Project</span>
+              <h3>Admin Dashboard – OpsDesk</h3>
+              <p>An operations dashboard built with CSS Grid: sidebar, header, server and ticket cards.</p>
+              <p class="links"><a class="link" href="odin/projects/admin-dashboard/index.html">Open<span class="sr"> Admin Dashboard – OpsDesk</span> →</a><a class="link" href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/odin/projects/admin-dashboard" target="_blank" rel="noopener">Code<span class="sr"> of Admin Dashboard – OpsDesk</span> ↗</a></p>
+            </div>
+          </article>
+          <article class="card work-card">
+            <a href="odin/exercises/02-responsive-holy-grail/index.html" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/holy-grail.jpg" alt="" width="640" height="400" loading="lazy"></a>
+            <div class="work-body">
+              <span class="tag">Exercise</span>
+              <h3>Holy Grail layouts</h3>
+              <p>The basic and responsive Holy Grail layouts – Grid exercises 1 and 2.</p>
+              <p class="links"><a class="link" href="odin/exercises/02-responsive-holy-grail/index.html">Open<span class="sr"> Holy Grail layouts</span> →</a><a class="link" href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/odin/exercises" target="_blank" rel="noopener">Code<span class="sr"> of Holy Grail layouts</span> ↗</a></p>
+            </div>
+          </article>
+          <article class="card work-card">
+            <a href="odin/exercises/03-grid-dashboard-mockup/index.html" class="thumb" tabindex="-1" aria-hidden="true"><img src="assets/thumbs/grid.jpg" alt="" width="640" height="400" loading="lazy"></a>
+            <div class="work-body">
+              <span class="tag">Exercise</span>
+              <h3>Grid mock-up – StatusHub</h3>
+              <p>Grid exercise 3: a server status page made only with CSS Grid.</p>
+              <p class="links"><a class="link" href="odin/exercises/03-grid-dashboard-mockup/index.html">Open<span class="sr"> Grid mock-up – StatusHub</span> →</a><a class="link" href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/odin/exercises/03-grid-dashboard-mockup" target="_blank" rel="noopener">Code<span class="sr"> of Grid mock-up – StatusHub</span> ↗</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+    <footer class="foot">
+      <div class="wrap">© 2026 Prince Deepak · Web Technologies, ISMA Riga · plain HTML, CSS and JavaScript · <a href="#main">Back to top ↑</a></div>
+    </footer>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

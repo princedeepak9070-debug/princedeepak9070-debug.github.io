@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 15: Form Validation – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .f15{display:grid;gap:10px;max-width:340px}.f15 label{display:grid;gap:4px;font-size:.9rem}.f15 input{font:inherit;padding:7px 9px;border:2px solid #dad2d5;border-radius:8px}.f15 input:user-invalid{border-color:#dc2626;background:#fef2f2}.f15 input:user-valid{border-color:#16a34a}.f15 button{padding:9px;border:0;border-radius:8px;background:#db1866;color:#fff;font:inherit}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 15 of 20</p>
+      <h1>Form Validation</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Validation checks that data is correct before it is sent. HTML has built-in validation (required, minlength, min/max, pattern, type) and CSS can style valid and invalid fields. Server-side validation is still needed because browser checks can be bypassed.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>required – the field cannot be empty.</li>
+        <li>minlength / maxlength and min / max limit text length and number ranges.</li>
+        <li>pattern uses a regular expression, e.g. a Latvian phone number.</li>
+        <li>:invalid, :valid and :user-invalid style fields; :user-invalid waits until the user has typed.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <form class="f15" onsubmit="event.preventDefault();this.querySelector('output').value='All fields are valid ✓'">
+          <label>Username (4–12 letters) <input required minlength="4" maxlength="12" pattern="[A-Za-z]+"></label>
+          <label>Age <input type="number" min="18" max="99" required></label>
+          <label>Phone (+371 and 8 digits) <input type="tel" pattern="\+371[0-9]{8}" placeholder="+37120000000"></label>
+          <button>Check</button>
+          <output></output>
+        </form>
+      </div>
+      <pre class="code"><code>&lt;form class=&quot;f15&quot; onsubmit=&quot;event.preventDefault();this.querySelector(&#x27;output&#x27;).value=&#x27;All fields are valid ✓&#x27;&quot;&gt;
+  &lt;label&gt;Username (4–12 letters) &lt;input required minlength=&quot;4&quot; maxlength=&quot;12&quot; pattern=&quot;[A-Za-z]+&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Age &lt;input type=&quot;number&quot; min=&quot;18&quot; max=&quot;99&quot; required&gt;&lt;/label&gt;
+  &lt;label&gt;Phone (+371 and 8 digits) &lt;input type=&quot;tel&quot; pattern=&quot;\+371[0-9]{8}&quot; placeholder=&quot;+37120000000&quot;&gt;&lt;/label&gt;
+  &lt;button&gt;Check&lt;/button&gt;
+  &lt;output&gt;&lt;/output&gt;
+&lt;/form&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.f15{display:grid;gap:10px;max-width:340px}
+.f15 label{display:grid;gap:4px;font-size:.9rem}
+.f15 input{font:inherit;padding:7px 9px;border:2px solid #dad2d5;border-radius:8px}
+.f15 input:user-invalid{border-color:#dc2626;background:#fef2f2}
+.f15 input:user-valid{border-color:#16a34a}
+.f15 button{padding:9px;border:0;border-radius:8px;background:#db1866;color:#fff;font:inherit}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Is HTML validation enough on its own?</summary><p>No – users can switch it off, so the server must check the data again.</p></details>
+      <details><summary>What is the difference between :invalid and :user-invalid?</summary><p>:invalid is true even before typing; :user-invalid only after the user interacts.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../14-form-basics/index.html">← Form Basics</a><a href="../16-introduction-to-grid/index.html">Introduction to Grid →</a></nav>
+  </main>
+</body>
+</html>

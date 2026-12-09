@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced HTML &amp; CSS – my notes · Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f9f6f7; --bg2:#f3ecee; --card:#fff; --ink:#301322; --muted:#5d454e; --line:#e7dade; --accent:#c18100; --accent-ink:#704d06; --teal:#277ba5; --code:#3d1e2e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:400 1rem/1.65 "DM Sans",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { width:min(980px,92vw); margin-inline:auto; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    header { background:var(--ink); color:var(--bg); padding:2.4rem 0 2rem; }
+    .eyebrow { margin:0 0 .4rem; font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); font-weight:600; }
+    h1 { margin:0; font:800 clamp(2rem,5vw,2.9rem)/1.1 "Sora",Georgia,serif; }
+    header p.lead { color:#d8d1d3; max-width:62ch; margin:.8rem 0 0; }
+    nav.toc { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.4rem 0 0; }
+    nav.toc a { color:var(--bg); text-decoration:none; font-size:.86rem; border:1px solid #55313f; padding:.35rem .8rem; border-radius:999px; }
+    nav.toc a:hover { border-color:var(--accent); color:var(--accent); }
+    section.lesson { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.6rem 1.7rem; margin:1.6rem 0; }
+    .num { font:800 .85rem "Sora",serif; color:var(--accent-ink); }
+    h2 { margin:.2rem 0 .6rem; font:700 1.7rem/1.2 "Sora",Georgia,serif; }
+    h3 { margin:1.2rem 0 .4rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--teal); }
+    ul { margin:.3rem 0; padding-left:1.2rem; } li { margin:.25rem 0; }
+    pre { margin:0; border-radius:12px !important; background:var(--code); color:#f4edef; padding:1rem 1.1rem; border-radius:12px 12px 0 0; overflow:auto; font:400 .86rem/1.55 "Fira Code",Menlo,monospace; }
+    .out { background:#24111a; color:#91d4f6; font:400 .84rem/1.5 "Fira Code",Menlo,monospace; padding:.8rem 1.1rem; border-radius:0 0 12px 12px; min-height:2.6rem; white-space:pre-wrap; }
+    .out:empty::before { content:"Output appears here after you click Run."; color:#755662; }
+    .run { margin:.6rem 0 0; font:600 .88rem "DM Sans",sans-serif; background:var(--accent); color:var(--ink); border:0; padding:.5rem 1rem; border-radius:999px; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.4rem; }
+    th, td { text-align:left; padding:.55rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:var(--bg2); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    details { margin-top:.5rem; background:var(--bg2); border-radius:10px; padding:.6rem .9rem; }
+    summary { cursor:pointer; font-weight:600; }
+    .projects { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.6rem 0; }
+    .projects a { display:block; background:var(--ink); color:var(--bg); text-decoration:none; border-radius:16px; padding:1.3rem 1.4rem; }
+    .projects a b { display:block; font:700 1.3rem "Sora",serif; color:var(--accent); }
+    .projects a:hover { outline:3px solid var(--accent); }
+    footer { color:var(--muted); font-size:.85rem; padding:1rem 0 2.5rem; }
+    @media (max-width:640px){ .projects{grid-template-columns:1fr;} section.lesson{padding:1.2rem;} }
+  </style>
+
+  <style>
+    .part { margin:2.4rem 0 .4rem; font:800 1.15rem "Sora",serif; color:var(--teal); text-transform:uppercase; letter-spacing:.06em; }
+    .demo { margin-top:.8rem; background:var(--bg2); border:1px solid var(--line); border-radius:12px; padding:1.1rem; overflow:hidden; }
+    .demo table { background:#fff; border-radius:8px; }
+    .controls { display:flex; flex-wrap:wrap; gap:.6rem 1.2rem; margin-top:.8rem; font-size:.9rem; align-items:center; }
+    .controls label { display:flex; gap:.4rem; align-items:center; }
+    .controls output { font:600 .8rem "Fira Code",monospace; min-width:3.5em; }
+    .code-line, .note { font-size:.88rem; color:var(--muted); margin:.7rem 0 0; }
+    .code-line { font-family:"Fira Code",monospace; color:var(--ink); }
+    .label { margin:0 0 .4rem; font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:600; }
+    kbd { font:600 .78rem "Fira Code",monospace; background:#fff; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 .3rem; }
+    .seg button, .kb-nav a { font:600 .85rem "DM Sans",sans-serif; background:#fff; color:var(--ink); border:1px solid var(--line); padding:.4rem .8rem; border-radius:999px; cursor:pointer; text-decoration:none; }
+    .seg button[aria-pressed="true"] { background:var(--ink); color:var(--bg); }
+    /* transforms */
+    .tf-stage { height:170px; display:grid; place-items:center; }
+    .tf-card { --r:0deg; --s:1; --k:0deg; background:var(--ink); color:var(--bg); padding:1rem 1.4rem; border-radius:14px; display:grid; transform:rotate(var(--r)) scale(var(--s)) skewX(var(--k)); box-shadow:0 10px 24px rgba(58, 23, 41,.25); }
+    .tf-card b { font:800 1.6rem "Sora",serif; color:var(--accent); } .tf-card span { font-size:.8rem; color:#d8d1d3; }
+    /* transitions */
+    .lane { display:grid; grid-template-columns:110px 1fr; align-items:center; gap:.6rem; margin:.35rem 0; font:.8rem "Fira Code",monospace; }
+    .lane .bar { display:block; height:16px; border-radius:8px; background:linear-gradient(90deg,var(--teal),var(--accent)); transform:scaleX(.02); transform-origin:left; transition:transform 1.6s var(--easing); }
+    .race.go .bar { transform:scaleX(1); }
+    /* keyframes */
+    .kf-demo { display:flex; flex-wrap:wrap; gap:1.4rem; align-items:center; }
+    .kf-item { display:grid; justify-items:center; gap:.5rem; min-width:90px; } .kf-item small { color:var(--muted); font-size:.75rem; }
+    .live { position:relative; width:14px; height:14px; border-radius:50%; background:#2fbf71; margin:9px; }
+    .live::after { content:""; position:absolute; inset:0; border-radius:50%; background:#2fbf71; animation:pulse 1.6s ease-out infinite; }
+    @keyframes pulse { 0%{transform:scale(1);opacity:.9} 70%,100%{transform:scale(2.6);opacity:0} }
+    .spinner { width:30px; height:30px; border:4px solid var(--line); border-top-color:var(--teal); border-radius:50%; animation:spin .9s linear infinite; }
+    @keyframes spin { to { transform:rotate(1turn); } }
+    .eq { display:flex; gap:3px; height:30px; align-items:flex-end; }
+    .eq i { width:6px; height:100%; background:var(--accent); border-radius:3px; transform-origin:bottom; animation:eq 1s ease-in-out infinite alternate; }
+    .eq i:nth-child(2){animation-delay:-.2s} .eq i:nth-child(3){animation-delay:-.5s} .eq i:nth-child(4){animation-delay:-.7s} .eq i:nth-child(5){animation-delay:-.35s}
+    @keyframes eq { from{transform:scaleY(.2)} to{transform:scaleY(1)} }
+    .tick { font:800 1.4rem "Sora",serif; color:var(--ink); animation:rise 2.4s cubic-bezier(.2,.8,.2,1) infinite; }
+    @keyframes rise { 0%{transform:translateY(12px);opacity:0} 25%,80%{transform:none;opacity:1} 100%{opacity:0} }
+    .kf-demo.paused * , .kf-demo.paused *::after { animation-play-state:paused !important; }
+    /* simulation */
+    .sim-chart { background:#fff; border-radius:10px; padding:1rem; transition:filter .3s; }
+    .sim-bars { display:flex; gap:12px; height:110px; align-items:flex-end; }
+    .sim-bars i { flex:1; height:var(--h); background:var(--c); border-radius:6px 6px 0 0; }
+    .sim-chart p { margin:.6rem 0 0; font-size:.85rem; }
+    .sim-blur { filter:blur(2.5px); } .sim-gray { filter:grayscale(1); } .sim-low { filter:contrast(.45) brightness(1.2); }
+    /* semantic */
+    .sem-demo { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .sem-demo .note { grid-column:1/-1; }
+    .fakebtn, .realbtn { display:inline-block; font:600 .95rem "DM Sans",sans-serif; background:var(--teal); color:#fff; border:0; padding:.6rem 1.1rem; border-radius:8px; cursor:pointer; }
+    /* contrast */
+    .cc-preview { border-radius:10px; padding:1rem 1.2rem; display:grid; gap:.2rem; border:1px solid var(--line); }
+    .cc-preview b { font:800 1.5rem "Sora",serif; }
+    .cc-result { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin:.8rem 0 0; }
+    #ccRatio { font:800 1.6rem "Sora",serif; margin-right:.4rem; }
+    .badge { font:700 .75rem "DM Sans",sans-serif; padding:.25rem .6rem; border-radius:999px; background:#f6d4d2; color:#8a1f17; }
+    .badge.pass { background:#b0e0f9; color:#5d4515; }
+    .badge::before { content:"✗ "; } .badge.pass::before { content:"✓ "; }
+    /* keyboard */
+    .kb-demo { position:relative; padding-top:2.6rem; }
+    .skip { position:absolute; top:.6rem; left:.6rem; background:var(--ink); color:var(--bg); padding:.35rem .8rem; border-radius:6px; text-decoration:none; font-size:.85rem; transform:translateY(-180%); transition:transform .2s; }
+    .skip:focus { transform:none; }
+    .kb-nav { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .kb-demo a:focus-visible, .kb-main:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+    .kb-main { margin-top:.8rem; background:#fff; border-radius:8px; padding:.8rem; }
+    /* meaningful */
+    .mt-demo { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .mt-col { background:#fff; border-radius:10px; padding:.8rem 1rem; font-size:.88rem; border-top:4px solid; }
+    .mt-col.bad { border-color:#d9534f; } .mt-col.good { border-color:var(--teal); }
+    .mt-col ol { margin:0; padding-left:1.2rem; }
+    /* aria */
+    .acc h4 { margin:0 0 .4rem; }
+    .acc button { width:100%; text-align:left; font:600 .95rem "DM Sans",sans-serif; background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:.7rem .9rem; cursor:pointer; display:flex; justify-content:space-between; }
+    .acc button::after { content:"+"; font-weight:700; color:var(--teal); }
+    .acc button[aria-expanded="true"]::after { content:"–"; }
+    .acc div p { margin:0 0 .8rem; padding:0 .9rem; font-size:.9rem; }
+    .live-msg { margin-left:.8rem; font-weight:600; color:var(--teal); }
+    .ok { color:#5d4515; font-weight:600; } .warn { color:#5f4107; font-weight:600; }
+    /* responsive */
+    .phones { display:flex; gap:1.2rem; margin-top:.6rem; }
+    .phone { width:110px; height:190px; border:6px solid var(--ink); border-radius:18px; background:#fff; display:grid; place-items:center; text-align:center; padding:.5rem; font-size:.8rem; }
+    .phone .tiny { font-size:.45rem; color:var(--muted); }
+    .resizer { resize:horizontal; overflow:auto; width:100%; min-width:180px; max-width:100%; background:#fff; border:2px dashed var(--line); border-radius:10px; padding:.8rem; }
+    .nat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.8rem; }
+    .kpi { background:var(--ink); color:var(--bg); border-radius:10px; padding:.7rem .9rem; display:grid; }
+    .kpi small { color:#d8d1d3; font-size:.75rem; } .kpi b { font:800 1.3rem "Sora",serif; color:var(--accent); }
+    .rimg { width:100%; max-width:700px; height:auto; border-radius:10px; display:block; }
+    .fit-row { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1rem; }
+    .fit-row figure { margin:0; } .fit { width:130px; height:130px; border-radius:8px; background:#fff; display:block; }
+    .fit-row figcaption { font:.75rem "Fira Code",monospace; color:var(--muted); text-align:center; margin-top:.3rem; }
+    .mq-badge { font:700 .85rem "DM Sans",sans-serif; background:var(--ink); color:var(--accent); padding:.2rem .7rem; border-radius:999px; }
+    .mq-badge::after { content:"phone"; }
+    @media (min-width:640px) { .mq-badge::after { content:"tablet"; } }
+    @media (min-width:1024px) { .mq-badge::after { content:"desktop"; } }
+    .cq { container-type:inline-size; margin-top:.8rem; }
+    .report { display:grid; gap:.8rem; } .report .side { opacity:.4; }
+    @container (min-width:420px) { .report { grid-template-columns:1fr 1fr; } .report .side { opacity:1; } }
+    @media (prefers-reduced-motion:reduce) { .demo *, .demo *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    @media (max-width:640px) { .sem-demo, .mt-demo { grid-template-columns:1fr; } .lane { grid-template-columns:84px 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">The Odin Project · Advanced HTML &amp; CSS · Task for 11.11.2026</p>
+      <h1>Advanced HTML &amp; CSS</h1>
+      <p class="lead">My notes for the three parts of the course – Animation, Accessibility and Responsive Design. Every lesson has a short explanation in my own words, the key points, the code and a live demo you can play with.</p>
+      <nav class="toc" aria-label="Lessons">
+<a href="#transforms">1 · Transforms</a>
+<a href="#transitions">2 · Transitions</a>
+<a href="#keyframes">3 · Keyframes</a>
+<a href="#a11y-intro">4 · Intro: Web Accessibility</a>
+<a href="#wcag">5 · WCAG</a>
+<a href="#semantic">6 · Semantic HTML</a>
+<a href="#colors">7 · Accessible Colors</a>
+<a href="#keyboard">8 · Keyboard Navigation</a>
+<a href="#meaningful">9 · Meaningful Text</a>
+<a href="#aria">10 · WAI-ARIA</a>
+<a href="#auditing">11 · Accessibility Auditing</a>
+<a href="#rwd-intro">12 · Intro: Responsive Design</a>
+<a href="#natural">13 · Natural Responsiveness</a>
+<a href="#images">14 · Responsive Images</a>
+<a href="#mq">15 · Media Queries</a>
+<a href="#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2 class="part" id="part-animation">Animation</h2>
+    <section class="lesson" id="transforms">
+      <span class="num">LESSON 1 · ANIMATION</span>
+      <h2>Transforms</h2>
+      <p><code>transform</code> changes how an element looks – move, turn, grow or slant – without changing the layout around it. The browser does it on the GPU, so it is fast and great for animation.</p>
+      <h3>Key points</h3>
+      <ul><li>2D functions: <code>translate()</code>, <code>rotate()</code>, <code>scale()</code>, <code>skew()</code>.</li><li>Several functions can be chained; they run from right to left.</li><li><code>transform-origin</code> sets the point it turns or grows around.</li><li>3D: <code>perspective</code>, <code>rotateY()</code>, <code>translateZ()</code>.</li></ul>
+      <h3>Code</h3>
+      <pre>.card {
+  transform: rotate(var(--r)) scale(var(--s));
+  transform-origin: center;
+}</pre>
+      <h3>Live demo</h3>
+      <div class="demo tf-demo">
+  <div class="tf-stage"><div class="tf-card" id="tfCard"><b>99.96 %</b><span>server uptime</span></div></div>
+  <div class="controls">
+    <label>rotate <input type="range" id="tfR" min="-45" max="45" value="0"> <output id="tfRo">0deg</output></label>
+    <label>scale <input type="range" id="tfS" min="5" max="15" value="10"> <output id="tfSo">1</output></label>
+    <label>skewX <input type="range" id="tfK" min="-20" max="20" value="0"> <output id="tfKo">0deg</output></label>
+  </div>
+  <p class="code-line" id="tfCode">transform: rotate(0deg) scale(1) skewX(0deg);</p>
+</div>
+    </section>
+    <section class="lesson" id="transitions">
+      <span class="num">LESSON 2 · ANIMATION</span>
+      <h2>Transitions</h2>
+      <p>A transition animates a property from its old value to the new one when it changes – on hover, focus or when JavaScript adds a class. I give it the property, the duration, the timing function and an optional delay.</p>
+      <h3>Key points</h3>
+      <ul><li>Shorthand: <code>transition: width 600ms ease-out 0s;</code></li><li>Timing functions: <code>linear</code>, <code>ease</code>, <code>ease-in</code>, <code>ease-out</code>, <code>cubic-bezier()</code>.</li><li>Animate <code>transform</code> and <code>opacity</code> – they are cheap. Animating <code>width</code> or <code>top</code> makes the browser recalculate the layout.</li><li>Not every property can transition (for example <code>display</code>).</li></ul>
+      <h3>Code</h3>
+      <pre>.bar { transform: scaleX(0); transform-origin: left;
+       transition: transform 1.2s var(--easing); }
+.race.go .bar { transform: scaleX(1); }</pre>
+      <h3>Live demo</h3>
+      <div class="demo">
+  <div class="race" id="race">
+    <div class="lane"><span>linear</span><i class="bar" style="--easing:linear"></i></div>
+    <div class="lane"><span>ease</span><i class="bar" style="--easing:ease"></i></div>
+    <div class="lane"><span>ease-in</span><i class="bar" style="--easing:ease-in"></i></div>
+    <div class="lane"><span>ease-out</span><i class="bar" style="--easing:ease-out"></i></div>
+    <div class="lane"><span>cubic-bezier</span><i class="bar" style="--easing:cubic-bezier(.68,-0.55,.27,1.55)"></i></div>
+  </div>
+  <button class="run" type="button" id="raceBtn">Start the race</button>
+</div>
+    </section>
+    <section class="lesson" id="keyframes">
+      <span class="num">LESSON 3 · ANIMATION</span>
+      <h2>Keyframes</h2>
+      <p><code>@keyframes</code> describes an animation step by step (0 %, 50 %, 100 %…). Unlike a transition, it can start by itself, repeat and go back and forth. The <code>animation</code> property connects an element to the keyframes.</p>
+      <h3>Key points</h3>
+      <ul><li>Main properties: <code>animation-name</code>, <code>-duration</code>, <code>-timing-function</code>, <code>-delay</code>, <code>-iteration-count</code>, <code>-direction</code>, <code>-fill-mode</code>, <code>-play-state</code>.</li><li><code>infinite</code> repeats forever; <code>alternate</code> plays forward then backward.</li><li><code>animation-fill-mode: forwards</code> keeps the last frame.</li><li>Respect users: turn big motion off with <code>@media (prefers-reduced-motion: reduce)</code>.</li></ul>
+      <h3>Code</h3>
+      <pre>@keyframes pulse {
+  0%   { transform: scale(1);   opacity: 1; }
+  70%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.live::after { animation: pulse 1.6s ease-out infinite; }</pre>
+      <h3>Live demo</h3>
+      <div class="demo kf-demo" id="kfDemo">
+  <div class="kf-item"><span class="live"></span><small>Live dot</small></div>
+  <div class="kf-item"><span class="spinner"></span><small>Loading spinner</small></div>
+  <div class="kf-item"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><small>Bar equaliser</small></div>
+  <div class="kf-item"><span class="tick">98.4 %</span><small>Count-in</small></div>
+  <button class="run" type="button" id="kfBtn" aria-pressed="false">Pause animations</button>
+</div>
+    </section>
+    <h2 class="part" id="part-accessibility">Accessibility</h2>
+    <section class="lesson" id="a11y-intro">
+      <span class="num">LESSON 4 · ACCESSIBILITY</span>
+      <h2>Introduction to Web Accessibility</h2>
+      <p>Accessibility (a11y) means everyone can use a website – people who are blind or have low vision, who cannot use a mouse, who are deaf, or who have cognitive disabilities. It also helps everyone else: a phone in sunlight, a broken arm, a slow connection.</p>
+      <h3>Key points</h3>
+      <ul><li>About 1 in 6 people in the world has a significant disability (WHO).</li><li>Assistive tools: screen readers (VoiceOver, NVDA), keyboard only, zoom, voice control.</li><li>In the EU, the European Accessibility Act makes many sites legally required to be accessible.</li><li>It is cheaper to build it in from the start than to fix it later.</li></ul>
+      <h3>Code</h3>
+      <pre>/* Simulating how a chart can look to different users */
+.sim-blur  { filter: blur(2.5px); }
+.sim-gray  { filter: grayscale(1); }
+.sim-low   { filter: contrast(.45) brightness(1.2); }</pre>
+      <h3>Live demo</h3>
+      <div class="demo">
+  <div class="sim-chart" id="simChart">
+    <div class="sim-bars"><i style="--h:40%;--c:#c18713"></i><i style="--h:75%;--c:#d9534f"></i><i style="--h:55%;--c:#c18713"></i><i style="--h:90%;--c:#d9534f"></i></div>
+    <p>Red = server down, green = server up. Can you still tell them apart?</p>
+  </div>
+  <div class="controls seg" role="group" aria-label="Simulation">
+    <button type="button" data-sim="" aria-pressed="true">Normal</button>
+    <button type="button" data-sim="sim-blur" aria-pressed="false">Blurred vision</button>
+    <button type="button" data-sim="sim-gray" aria-pressed="false">No colour</button>
+    <button type="button" data-sim="sim-low" aria-pressed="false">Low contrast</button>
+  </div>
+  <p class="note">Lesson: never use colour alone – add labels, patterns or icons too.</p>
+</div>
+    </section>
+    <section class="lesson" id="wcag">
+      <span class="num">LESSON 5 · ACCESSIBILITY</span>
+      <h2>The Web Content Accessibility Guidelines (WCAG)</h2>
+      <p>WCAG is the international standard for accessibility, made by the W3C. Its rules are grouped under four principles – <b>POUR</b> – and every rule has a level: A (minimum), AA (the usual goal, and what the law asks for) and AAA (the highest).</p>
+      <h3>Key points</h3>
+      <ul><li><b>P</b>erceivable – people can see or hear the content (alt text, captions, contrast).</li><li><b>O</b>perable – it works with a keyboard, there is enough time, nothing flashes.</li><li><b>U</b>nderstandable – clear text, predictable behaviour, helpful form errors.</li><li><b>R</b>obust – valid HTML that assistive technology can read.</li></ul>
+      <h3>Code</h3>
+      <pre>&lt;!-- WCAG 1.1.1 (Level A): every image needs a text alternative --&gt;
+&lt;img src=&quot;tickets-q3.png&quot;
+     alt=&quot;Bar chart: helpdesk tickets fell from 410 in July to 260 in September&quot;&gt;</pre>
+      <h3>Live demo</h3>
+      <div class="demo"><table>
+  <thead><tr><th>Principle</th><th>Example rule</th><th>Level</th><th>On my site</th></tr></thead>
+  <tbody>
+    <tr><td>Perceivable</td><td>1.4.3 Text contrast at least 4.5 : 1</td><td>AA</td><td>Body text 15.1 : 1</td></tr>
+    <tr><td>Operable</td><td>2.1.1 Everything works with the keyboard</td><td>A</td><td>Tab through menu and cards</td></tr>
+    <tr><td>Operable</td><td>2.4.7 Focus is visible</td><td>AA</td><td>Amber focus ring</td></tr>
+    <tr><td>Understandable</td><td>3.1.1 Page language is set</td><td>A</td><td><code>&lt;html lang="en"&gt;</code></td></tr>
+    <tr><td>Robust</td><td>4.1.2 Name, role, value</td><td>A</td><td>Real <code>&lt;button&gt;</code> elements</td></tr>
+  </tbody></table></div>
+    </section>
+    <section class="lesson" id="semantic">
+      <span class="num">LESSON 6 · ACCESSIBILITY</span>
+      <h2>Semantic HTML</h2>
+      <p>Semantic elements say what something <i>is</i>: <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;h2&gt;</code>. Screen readers use them to announce roles and to jump around the page. A <code>&lt;div&gt;</code> with a click handler looks like a button but is not one.</p>
+      <h3>Key points</h3>
+      <ul><li>Landmarks: <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code>, <code>footer</code>.</li><li>Headings in order (h1 → h2 → h3) work like a table of contents.</li><li><code>&lt;button&gt;</code> for actions, <code>&lt;a href&gt;</code> for going somewhere.</li><li>Lists, tables with <code>&lt;th&gt;</code>, and <code>&lt;label&gt;</code> for every input.</li></ul>
+      <h3>Code</h3>
+      <pre>&lt;!-- Not accessible --&gt;
+&lt;div class=&quot;btn&quot; onclick=&quot;save()&quot;&gt;Save&lt;/div&gt;
+
+&lt;!-- Accessible: focusable, works with Enter/Space, announced as &quot;button&quot; --&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;save()&quot;&gt;Save&lt;/button&gt;</pre>
+      <h3>Live demo</h3>
+      <div class="demo sem-demo">
+  <div><p class="label">Fake button (div)</p><div class="fakebtn" id="fakeBtn">Save report</div></div>
+  <div><p class="label">Real button</p><button type="button" class="realbtn" id="realBtn">Save report</button></div>
+  <p class="note" id="semOut" aria-live="polite">Click in this box, then press <kbd>Tab</kbd> – only the real button gets focus. Press <kbd>Enter</kbd> on it.</p>
+</div>
+    </section>
+    <section class="lesson" id="colors">
+      <span class="num">LESSON 7 · ACCESSIBILITY</span>
+      <h2>Accessible Colors</h2>
+      <p>Text needs enough contrast with its background. WCAG measures it as a ratio from 1 : 1 (same colour) to 21 : 1 (black on white). Normal text needs 4.5 : 1 for AA, large text 3 : 1. I built a small contrast checker using the same formula.</p>
+      <h3>Key points</h3>
+      <ul><li>AA: 4.5 : 1 normal text, 3 : 1 large text (24 px, or 19 px bold) and icons.</li><li>AAA: 7 : 1 normal text, 4.5 : 1 large text.</li><li>About 1 in 12 men are colour-blind – don't use red/green as the only difference.</li><li>Tools: Chrome DevTools colour picker, WebAIM Contrast Checker.</li></ul>
+      <h3>Code</h3>
+      <pre>// relative luminance, WCAG 2.x
+const lum = ([r, g, b]) =&gt; {
+  const f = (c) =&gt; (c /= 255) &lt;= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+};
+const ratio = (a, b) =&gt; (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);</pre>
+      <h3>Live demo</h3>
+      <div class="demo cc-demo">
+  <div class="cc-preview" id="ccPrev"><b>Quarterly report</b><span>Normal text looks like this.</span></div>
+  <div class="controls">
+    <label>Text <input type="color" id="ccFg" value="#c18100"></label>
+    <label>Background <input type="color" id="ccBg" value="#f9f6f7"></label>
+  </div>
+  <p class="cc-result"><span id="ccRatio">–</span>
+    <span class="badge" id="ccAA">AA</span><span class="badge" id="ccAAL">AA large</span><span class="badge" id="ccAAA">AAA</span></p>
+  <p class="note">Try my site's bright amber on cream: only 2.15 : 1, so for text I use a dark amber (#704d06, 5.1 : 1). On the navy background the bright amber reaches 7 : 1.</p>
+</div>
+    </section>
+    <section class="lesson" id="keyboard">
+      <span class="num">LESSON 8 · ACCESSIBILITY</span>
+      <h2>Keyboard Navigation</h2>
+      <p>Many people use only a keyboard. <kbd>Tab</kbd> moves forward, <kbd>Shift</kbd> + <kbd>Tab</kbd> back, <kbd>Enter</kbd> and <kbd>Space</kbd> activate. The focused element must always be visible, and the order must follow the page.</p>
+      <h3>Key points</h3>
+      <ul><li>Never remove focus outlines without a better style – use <code>:focus-visible</code>.</li><li><code>tabindex="0"</code> makes an element focusable; avoid positive numbers.</li><li>A “skip to content” link lets keyboard users jump past the menu.</li><li>Don't trap focus – except inside an open modal dialog.</li></ul>
+      <h3>Code</h3>
+      <pre>a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip { position: absolute; transform: translateY(-120%); }
+.skip:focus { transform: none; }</pre>
+      <h3>Live demo</h3>
+      <div class="demo kb-demo" id="kbDemo">
+  <a class="skip" href="#kbMain">Skip to content</a>
+  <nav class="kb-nav" aria-label="Demo menu"><a href="#kbDemo">Home</a><a href="#kbDemo">Reports</a><a href="#kbDemo">Data</a><a href="#kbDemo">Settings</a></nav>
+  <div id="kbMain" tabindex="-1" class="kb-main">Main content</div>
+  <p class="note" id="kbOut">Click just above this box, then press <kbd>Tab</kbd>. Focused: <b id="kbFocus">nothing yet</b></p>
+</div>
+    </section>
+    <section class="lesson" id="meaningful">
+      <span class="num">LESSON 9 · ACCESSIBILITY</span>
+      <h2>Meaningful Text</h2>
+      <p>Screen reader users often jump from link to link or field to field, so the text must make sense on its own. “Click here” or an icon with no name tells them nothing. Good alt text, link text, labels and error messages fix this.</p>
+      <h3>Key points</h3>
+      <ul><li>Link text says where it goes: “Download my CV (PDF)”, not “click here”.</li><li>Alt text describes what matters in the image; decorative images get <code>alt=""</code>.</li><li>Every input has a visible <code>&lt;label&gt;</code>; placeholders are not labels.</li><li>Error messages say what is wrong and how to fix it.</li></ul>
+      <h3>Code</h3>
+      <pre>&lt;!-- bad --&gt;  &lt;a href=&quot;cv.pdf&quot;&gt;Click here&lt;/a&gt;
+&lt;!-- good --&gt; &lt;a href=&quot;cv.pdf&quot;&gt;Download my CV (PDF, 120 KB)&lt;/a&gt;
+
+&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+&lt;input id=&quot;email&quot; type=&quot;email&quot; aria-describedby=&quot;email-err&quot;&gt;
+&lt;p id=&quot;email-err&quot;&gt;Please enter an email like name@example.com&lt;/p&gt;</pre>
+      <h3>Live demo</h3>
+      <div class="demo mt-demo">
+  <div class="mt-col bad"><p class="label">What a screen reader hears – bad</p>
+    <ol><li>“link, click here”</li><li>“link, read more”</li><li>“button” (icon with no name)</li><li>“image, IMG_2041.jpg”</li><li>“edit text” (no label)</li></ol></div>
+  <div class="mt-col good"><p class="label">Better</p>
+    <ol><li>“link, Download my CV, PDF”</li><li>“link, Read more about the Library project”</li><li>“button, Close menu”</li><li>“image, Bar chart of tickets falling 37 % in Q3”</li><li>“Email, edit text”</li></ol></div>
+</div>
+    </section>
+    <section class="lesson" id="aria">
+      <span class="num">LESSON 10 · ACCESSIBILITY</span>
+      <h2>WAI-ARIA</h2>
+      <p>ARIA attributes add extra information for assistive technology when HTML alone is not enough – like telling a screen reader that a panel is open, or that a message just appeared. The first rule of ARIA: if a native HTML element can do it, use that instead.</p>
+      <h3>Key points</h3>
+      <ul><li><code>aria-label</code> gives a name to an element (for example an icon button).</li><li><code>aria-expanded</code> says if a menu or accordion is open.</li><li><code>aria-live="polite"</code> announces changes, like “Saved”.</li><li><code>aria-hidden="true"</code> hides decoration from screen readers. ARIA never changes how things look or behave.</li></ul>
+      <h3>Code</h3>
+      <pre>&lt;button aria-expanded=&quot;false&quot; aria-controls=&quot;faq1&quot;&gt;What is a KPI?&lt;/button&gt;
+&lt;div id=&quot;faq1&quot; hidden&gt;A key performance indicator …&lt;/div&gt;
+
+btn.addEventListener(&quot;click&quot;, () =&gt; {
+  const open = btn.getAttribute(&quot;aria-expanded&quot;) === &quot;true&quot;;
+  btn.setAttribute(&quot;aria-expanded&quot;, String(!open));
+  panel.hidden = open;
+});</pre>
+      <h3>Live demo</h3>
+      <div class="demo">
+  <div class="acc">
+    <h4><button type="button" aria-expanded="false" aria-controls="faq1">What is a KPI?</button></h4>
+    <div id="faq1" hidden><p>A key performance indicator – one number that shows if a goal is on track, like server uptime or the average time to fix a ticket.</p></div>
+    <h4><button type="button" aria-expanded="false" aria-controls="faq2">Why do IT teams need accessible dashboards?</button></h4>
+    <div id="faq2" hidden><p>Because status pages are shared widely – colleagues who use screen readers or zoom must read them too.</p></div>
+  </div>
+  <button class="run" type="button" id="liveBtn">Save dashboard</button>
+  <span class="live-msg" id="liveMsg" role="status" aria-live="polite"></span>
+</div>
+    </section>
+    <section class="lesson" id="auditing">
+      <span class="num">LESSON 11 · ACCESSIBILITY</span>
+      <h2>Accessibility Auditing</h2>
+      <p>An audit finds problems before users do. Automated tools catch maybe a third of the issues, so I combine them with manual checks: keyboard only, zoom to 200 %, and listening with a screen reader. I ran these checks on my own profile site.</p>
+      <h3>Key points</h3>
+      <ul><li>Automated: Lighthouse (in Chrome DevTools), axe DevTools, WAVE.</li><li>Manual: Tab through everything, zoom to 200 %, check headings order.</li><li>Screen reader: VoiceOver on Mac (<kbd>Cmd</kbd> + <kbd>F5</kbd>), NVDA on Windows.</li><li>Fix the most serious problems first, then test again.</li></ul>
+      <h3>Code</h3>
+      <pre>/* A real problem my audit found: small teal labels on cream
+   had a contrast of 4.48 : 1 – just under the 4.5 : 1 AA limit */
+:root { --teal: #277ba5; }   /* before: 4.48 : 1 */
+:root { --teal: #24739b; }   /* after:  5.20 : 1  ✓ */</pre>
+      <h3>Live demo</h3>
+      <div class="demo"><table>
+  <thead><tr><th>Check on my profile site</th><th>Result</th></tr></thead>
+  <tbody>
+    <tr><td>Every image has alt text</td><td class="ok">Pass</td></tr>
+    <tr><td><code>lang="en"</code> on the page</td><td class="ok">Pass</td></tr>
+    <tr><td>One h1, headings in order</td><td class="ok">Pass</td></tr>
+    <tr><td>Navy text on cream: contrast</td><td class="ok">Pass – 15.1 : 1</td></tr>
+    <tr><td>Small teal labels on cream: contrast</td><td class="warn">Failed – 4.48 : 1. Fixed: darker teal, now 5.2 : 1</td></tr>
+    <tr><td>Bright amber on cream</td><td class="ok">Only used for shapes; text uses dark amber (5.1 : 1)</td></tr>
+    <tr><td>Keyboard: menu, links and buttons reachable, focus visible</td><td class="ok">Pass</td></tr>
+    <tr><td>Animations respect reduced-motion</td><td class="ok">Pass</td></tr>
+  </tbody></table></div>
+    </section>
+    <h2 class="part" id="part-responsive">Responsive Design</h2>
+    <section class="lesson" id="rwd-intro">
+      <span class="num">LESSON 12 · RESPONSIVE DESIGN</span>
+      <h2>Introduction to Responsive Design</h2>
+      <p>Responsive design means one website that works on every screen – phone, tablet, laptop, big monitor. More than half of web traffic is mobile. The page should never need sideways scrolling, and text and buttons must stay readable and tappable.</p>
+      <h3>Key points</h3>
+      <ul><li>Always add the viewport meta tag, or phones zoom out to a fake 980 px desktop.</li><li>Mobile-first: write the small-screen CSS first, then add <code>min-width</code> media queries.</li><li>Test with the device toolbar in DevTools, and on a real phone.</li><li>Touch targets should be at least about 44 × 44 px.</li></ul>
+      <h3>Code</h3>
+      <pre>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</pre>
+      <h3>Live demo</h3>
+      <div class="demo vp-demo">
+  <p>Your window right now: <b id="vpSize">–</b></p>
+  <div class="phones"><div class="phone bad"><div class="tiny">Desktop page squeezed in<br>(no viewport tag)</div></div><div class="phone good"><div><b>Readable</b><br>with the viewport tag</div></div></div>
+</div>
+    </section>
+    <section class="lesson" id="natural">
+      <span class="num">LESSON 13 · RESPONSIVE DESIGN</span>
+      <h2>Natural Responsiveness</h2>
+      <p>Plain HTML is already responsive – text wraps by itself. We break it with fixed widths. So I use flexible units and let flexbox and grid wrap the content. Drag the corner of the box below to see the cards reflow without a single media query.</p>
+      <h3>Key points</h3>
+      <ul><li>Use <code>max-width</code> instead of <code>width</code>; use %, rem, <code>ch</code>, <code>min()</code>, <code>clamp()</code>.</li><li><code>flex-wrap: wrap</code> lets items move to the next line.</li><li><code>grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))</code> makes as many columns as fit.</li><li><code>clamp(1.5rem, 4vw, 2.5rem)</code> gives fluid font sizes.</li></ul>
+      <h3>Code</h3>
+      <pre>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}</pre>
+      <h3>Live demo</h3>
+      <div class="demo">
+  <div class="resizer" id="natBox">
+    <div class="nat-grid">
+      <div class="kpi"><small>Uptime</small><b>99.9 %</b></div><div class="kpi"><small>Tickets</small><b>412</b></div>
+      <div class="kpi"><small>CPU</small><b>31 %</b></div><div class="kpi"><small>Disk</small><b>72 %</b></div>
+    </div>
+  </div>
+  <p class="note">↘ Drag the bottom-right corner. Box width: <b id="natW">–</b></p>
+</div>
+    </section>
+    <section class="lesson" id="images">
+      <span class="num">LESSON 14 · RESPONSIVE DESIGN</span>
+      <h2>Responsive Images</h2>
+      <p>Images must shrink with the layout and phones should not download huge files. <code>max-width: 100%</code> stops overflow, <code>srcset</code> + <code>sizes</code> let the browser choose the best file, and <code>object-fit</code> crops an image nicely inside a box.</p>
+      <h3>Key points</h3>
+      <ul><li><code>img { max-width: 100%; height: auto; }</code> – the basic rule.</li><li><code>srcset</code> lists files with their widths; the browser picks one.</li><li><code>&lt;picture&gt;</code> with <code>&lt;source media&gt;</code> for different crops (art direction).</li><li>Set <code>width</code> and <code>height</code> attributes so the page doesn't jump while loading.</li></ul>
+      <h3>Code</h3>
+      <pre>&lt;img src=&quot;img/riga-960.jpg&quot;
+     srcset=&quot;img/riga-480.jpg 480w,
+             img/riga-960.jpg 960w,
+             img/riga-1600.jpg 1600w&quot;
+     sizes=&quot;(max-width: 700px) 92vw, 700px&quot;
+     width=&quot;960&quot; height=&quot;480&quot; alt=&quot;Art Nouveau buildings on a street in Riga&quot;&gt;</pre>
+      <h3>Live demo</h3>
+      <div class="demo">
+  <img class="rimg" src="img/riga-960.jpg" srcset="img/riga-480.jpg 480w, img/riga-960.jpg 960w, img/riga-1600.jpg 1600w" sizes="(max-width: 700px) 92vw, 700px" width="960" height="480" alt="Art Nouveau buildings and trees on a sunny street in Riga" loading="lazy">
+  <p class="note">The browser chose: <b id="imgPick">–</b> (the file name is printed on the picture too)<br><small>Photo: Scotch Mist, Wikimedia Commons, CC BY-SA 4.0 (cropped, label added).</small></p>
+  <div class="fit-row"><figure><img src="img/riga-480.jpg" alt="" class="fit" style="object-fit:fill"><figcaption>fill (stretched)</figcaption></figure><figure><img src="img/riga-480.jpg" alt="" class="fit" style="object-fit:cover"><figcaption>cover</figcaption></figure><figure><img src="img/riga-480.jpg" alt="" class="fit" style="object-fit:contain"><figcaption>contain</figcaption></figure></div>
+</div>
+    </section>
+    <section class="lesson" id="mq">
+      <span class="num">LESSON 15 · RESPONSIVE DESIGN</span>
+      <h2>Media Queries</h2>
+      <p>Media queries apply CSS only when a condition is true – usually the viewport width. I set breakpoints where my design starts to look wrong, not for specific phones. Modern CSS also has container queries, which look at the size of the parent instead of the window.</p>
+      <h3>Key points</h3>
+      <ul><li><code>@media (min-width: 768px) { … }</code> – mobile-first breakpoint.</li><li>Other features: <code>orientation</code>, <code>prefers-color-scheme</code>, <code>prefers-reduced-motion</code>, <code>print</code>.</li><li>Container queries: <code>container-type: inline-size</code> + <code>@container (min-width: 400px)</code>.</li><li>Keep breakpoints few – often two or three are enough.</li></ul>
+      <h3>Code</h3>
+      <pre>.badge::after { content: &quot;phone&quot;; }
+@media (min-width: 640px)  { .badge::after { content: &quot;tablet&quot;; } }
+@media (min-width: 1024px) { .badge::after { content: &quot;desktop&quot;; } }
+
+.panel { container-type: inline-size; }
+@container (min-width: 420px) { .report { grid-template-columns: 1fr 1fr; } }</pre>
+      <h3>Live demo</h3>
+      <div class="demo">
+  <p>Media query says you are on a: <span class="mq-badge"></span> <small>(resize the window)</small></p>
+  <div class="resizer cq" id="cqBox">
+    <div class="report"><div class="kpi"><small>Container query</small><b>1 column</b></div><div class="kpi side"><small>Wide enough</small><b>2 columns</b></div></div>
+  </div>
+  <p class="note">↘ Drag the corner: under 420 px the panel stacks, above it shows two columns – the window size doesn't matter.</p>
+</div>
+    </section>
+    <h2 id="projects" class="part">Projects</h2>
+    <div class="projects">
+<a href="../homepage/index.html"><b>Project: Homepage →</b>The Odin Responsive Design project – my personal homepage, mobile-first, with a project grid and contact footer.</a>
+<a href="../status-pulse/index.html"><b>Animation practice: Status Pulse →</b>An animated server board using transforms, transitions and keyframes – with a reduced-motion mode.</a>
+    </div>
+  </main>
+  <footer class="wrap">Prince Deepak · Web Technologies, ISMA University of Applied Sciences</footer>
+  <script>
+    // transforms
+    const tf = document.getElementById("tfCard");
+    function updTf() {
+      const r = tfR.value + "deg", s = (tfS.value / 10).toFixed(1), k = tfK.value + "deg";
+      tf.style.setProperty("--r", r); tf.style.setProperty("--s", s); tf.style.setProperty("--k", k);
+      tfRo.value = r; tfSo.value = s; tfKo.value = k;
+      tfCode.textContent = `transform: rotate(${r}) scale(${s}) skewX(${k});`;
+    }
+    [tfR, tfS, tfK].forEach((i) => i.addEventListener("input", updTf));
+    // transitions
+    raceBtn.addEventListener("click", () => {
+      const go = race.classList.toggle("go");
+      raceBtn.textContent = go ? "Reset" : "Start the race";
+    });
+    // keyframes
+    kfBtn.addEventListener("click", () => {
+      const p = kfDemo.classList.toggle("paused");
+      kfBtn.setAttribute("aria-pressed", p); kfBtn.textContent = p ? "Play animations" : "Pause animations";
+    });
+    // simulation
+    document.querySelectorAll("[data-sim]").forEach((b) => b.addEventListener("click", () => {
+      simChart.className = "sim-chart " + b.dataset.sim;
+      document.querySelectorAll("[data-sim]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    }));
+    // semantic
+    const say = (t) => (semOut.textContent = t);
+    fakeBtn.addEventListener("click", () => say("Div clicked with the mouse – but a keyboard user can never reach it."));
+    realBtn.addEventListener("click", (e) => say(e.detail === 0 ? "Real button pressed with the keyboard ✓" : "Real button clicked ✓ – now try Tab + Enter."));
+    // contrast
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const lum = ([r, g, b]) => {
+      const f = (c) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+    };
+    const ratio = (a, b) => (Math.max(lum(a), lum(b)) + 0.05) / (Math.min(lum(a), lum(b)) + 0.05);
+    function updCc() {
+      const r = ratio(hex(ccFg.value), hex(ccBg.value));
+      ccPrev.style.color = ccFg.value; ccPrev.style.background = ccBg.value;
+      ccRatio.textContent = r.toFixed(2) + " : 1";
+      ccAA.classList.toggle("pass", r >= 4.5); ccAAL.classList.toggle("pass", r >= 3); ccAAA.classList.toggle("pass", r >= 7);
+    }
+    [ccFg, ccBg].forEach((i) => i.addEventListener("input", updCc)); updCc();
+    // keyboard
+    kbDemo.addEventListener("focusin", (e) => (kbFocus.textContent = e.target.textContent.trim() || e.target.tagName));
+    kbDemo.querySelectorAll(".kb-nav a").forEach((a) => a.addEventListener("click", (e) => e.preventDefault()));
+    // aria
+    document.querySelectorAll(".acc button").forEach((btn) => btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      document.getElementById(btn.getAttribute("aria-controls")).hidden = open;
+    }));
+    liveBtn.addEventListener("click", () => {
+      liveMsg.textContent = "";
+      setTimeout(() => (liveMsg.textContent = "Saved at " + new Date().toLocaleTimeString("en-GB")), 100);
+    });
+    // responsive
+    const vp = () => (vpSize.textContent = `${innerWidth} × ${innerHeight} px`);
+    addEventListener("resize", vp); vp();
+    new ResizeObserver(([e]) => (natW.textContent = Math.round(e.contentRect.width) + " px")).observe(natBox);
+    const rimg = document.querySelector(".rimg");
+    const pick = () => (imgPick.textContent = (rimg.currentSrc || "").split("/").pop() || "–");
+    rimg.addEventListener("load", pick); if (rimg.complete) pick(); addEventListener("resize", () => setTimeout(pick, 300));
+  </script>
+</body>
+</html>

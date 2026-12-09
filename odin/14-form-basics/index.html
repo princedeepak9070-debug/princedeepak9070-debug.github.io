@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 14: Form Basics – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .f14{display:grid;gap:10px;max-width:340px}.f14 label{display:grid;gap:4px;font-size:.9rem}.f14 input,.f14 select{font:inherit;padding:7px 9px;border:1px solid #dad2d5;border-radius:8px}.f14 fieldset{border:1px solid #dad2d5;border-radius:8px}.f14 button{padding:9px;border:0;border-radius:8px;background:#db1866;color:#fff;font:inherit}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 14 of 20</p>
+      <h1>Form Basics</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Forms collect information from users. Each control needs a label, a name (sent with the data) and the right type, which also gives mobile users the right keyboard. Related fields are grouped with fieldset and legend.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>The form&#x27;s action is where data is sent; method is GET or POST.</li>
+        <li>label for=&quot;id&quot; connects a label to its input.</li>
+        <li>Useful input types: email, tel, number, date, range, checkbox, radio.</li>
+        <li>select for drop-downs, textarea for long text, button type=&quot;submit&quot; to send.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <form class="f14" onsubmit="event.preventDefault()">
+          <label>Full name <input name="name" autocomplete="name"></label>
+          <label>Email <input type="email" name="email"></label>
+          <label>Report type
+            <select name="type"><option>Hardware</option><option>Software</option></select>
+          </label>
+          <fieldset>
+            <legend>Format</legend>
+            <label><input type="radio" name="fmt" checked> PDF</label>
+            <label><input type="radio" name="fmt"> Excel</label>
+          </fieldset>
+          <button>Request report</button>
+        </form>
+      </div>
+      <pre class="code"><code>&lt;form class=&quot;f14&quot; onsubmit=&quot;event.preventDefault()&quot;&gt;
+  &lt;label&gt;Full name &lt;input name=&quot;name&quot; autocomplete=&quot;name&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Email &lt;input type=&quot;email&quot; name=&quot;email&quot;&gt;&lt;/label&gt;
+  &lt;label&gt;Report type
+    &lt;select name=&quot;type&quot;&gt;&lt;option&gt;Hardware&lt;/option&gt;&lt;option&gt;Software&lt;/option&gt;&lt;/select&gt;
+  &lt;/label&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Format&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;fmt&quot; checked&gt; PDF&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;fmt&quot;&gt; Excel&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;button&gt;Request report&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.f14{display:grid;gap:10px;max-width:340px}
+.f14 label{display:grid;gap:4px;font-size:.9rem}
+.f14 input,.f14 select{font:inherit;padding:7px 9px;border:1px solid #dad2d5;border-radius:8px}
+.f14 fieldset{border:1px solid #dad2d5;border-radius:8px}
+.f14 button{padding:9px;border:0;border-radius:8px;background:#db1866;color:#fff;font:inherit}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Why does every input need a name attribute?</summary><p>Without it the value is not sent with the form.</p></details>
+      <details><summary>Why use type=&quot;email&quot; instead of text?</summary><p>The browser checks the format and phones show an email keyboard.</p></details>
+      <details><summary>How do you make radio buttons work as a group?</summary><p>Give them the same name.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../13-frameworks-and-preprocessors/index.html">← Frameworks and Preprocessors</a><a href="../15-form-validation/index.html">Form Validation →</a></nav>
+  </main>
+</body>
+</html>

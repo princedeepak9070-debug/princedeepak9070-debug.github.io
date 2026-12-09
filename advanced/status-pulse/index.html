@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Pulse – animated server board · Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow"><span class="live" aria-hidden="true"></span> Live · ISMA campus servers · October 2026</p>
+      <h1>Status Pulse</h1>
+      <p class="intro">An animated server-monitoring board, made to practise Advanced HTML &amp; CSS: every movement uses <code>transform</code>, <code>transition</code> or <code>@keyframes</code>.</p>
+    </div>
+    <div class="actions">
+      <button type="button" id="replay" class="btn">Replay animations</button>
+      <button type="button" id="motion" class="btn ghost" aria-pressed="false">Reduce motion</button>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>web-01 ● 99.98 %</span><span>db-01 ● 99.95 %</span><span>mail-01 ▲ CPU 71 %</span><span>backup-01 ● done 03:12</span><span>vpn-01 ▼ 12 users</span>
+      <span>web-01 ● 99.98 %</span><span>db-01 ● 99.95 %</span><span>mail-01 ▲ CPU 71 %</span><span>backup-01 ● done 03:12</span><span>vpn-01 ▼ 12 users</span>
+    </div>
+  </div>
+
+  <main class="dash" id="dash">
+    <section class="kpis" aria-label="Key numbers">
+      <article class="flip" tabindex="0" style="--i:0">
+        <div class="flip-inner">
+          <div class="face front"><small>Uptime</small><b data-count="99.96" data-decimals="2" data-suffix=" %">0 %</b><span class="up">▲ 0.04 pts vs Sept</span></div>
+          <div class="face back"><small>How it's counted</small><p>Minutes all servers answered a health check, divided by all minutes in October.</p></div>
+        </div>
+      </article>
+      <article class="flip" tabindex="0" style="--i:1">
+        <div class="flip-inner">
+          <div class="face front"><small>Tickets closed</small><b data-count="1284">0</b><span class="up">▲ 9 %</span></div>
+          <div class="face back"><small>How it's counted</small><p>Helpdesk tickets marked as solved this month.</p></div>
+        </div>
+      </article>
+      <article class="flip" tabindex="0" style="--i:2">
+        <div class="flip-inner">
+          <div class="face front"><small>Avg. fix time</small><b data-count="3.4" data-decimals="1" data-suffix=" h">0 h</b><span class="up">▼ 0.6 h</span></div>
+          <div class="face back"><small>How it's counted</small><p>Time from opening to closing a ticket, averaged over all 1 284 tickets.</p></div>
+        </div>
+      </article>
+      <article class="flip" tabindex="0" style="--i:3">
+        <div class="flip-inner">
+          <div class="face front"><small>Backups OK</small><b data-count="98" data-suffix=" %">0 %</b><span class="down">▼ 1 pt</span></div>
+          <div class="face back"><small>How it's counted</small><p>Nightly backups that finished without an error.</p></div>
+        </div>
+      </article>
+    </section>
+    <p class="hint">Hover or focus a card to flip it (3D <code>rotateY</code>).</p>
+
+    <section class="panel bars-panel" aria-labelledby="bars-h">
+      <h2 id="bars-h">Tickets per week</h2>
+      <ol class="bars">
+        <li style="--v:62; --i:0"><span class="bar"></span><b>262</b><small>Week 1</small></li>
+        <li style="--v:78; --i:1"><span class="bar"></span><b>330</b><small>Week 2</small></li>
+        <li style="--v:70; --i:2"><span class="bar"></span><b>296</b><small>Week 3</small></li>
+        <li style="--v:97; --i:3"><span class="bar"></span><b>396</b><small>Week 4</small></li>
+      </ol>
+    </section>
+
+    <section class="panel ring-panel" aria-labelledby="ring-h">
+      <h2 id="ring-h">Disk space used</h2>
+      <div class="ring" role="img" aria-label="Storage: 92 percent of 20 terabytes used">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="track" cx="60" cy="60" r="50"/>
+          <circle class="value" cx="60" cy="60" r="50" style="--p:92"/>
+        </svg>
+        <b>92 %</b>
+      </div>
+      <p class="muted">18.4 TB of 20 TB – time to clean up!</p>
+    </section>
+
+    <section class="panel mix-panel" aria-labelledby="mix-h">
+      <h2 id="mix-h">Tickets by type</h2>
+      <ul class="mix">
+        <li style="--v:41; --i:0"><span>Passwords</span><i></i><b>41 %</b></li>
+        <li style="--v:24; --i:1"><span>Wi-Fi</span><i></i><b>24 %</b></li>
+        <li style="--v:19; --i:2"><span>Printers</span><i></i><b>19 %</b></li>
+        <li style="--v:16; --i:3"><span>New laptops</span><i></i><b>16 %</b></li>
+      </ul>
+    </section>
+
+    <section class="panel servers-panel" aria-labelledby="srv-h">
+      <h2 id="srv-h">Server status</h2>
+      <ul class="servers">
+        <li style="--i:0"><span class="dot ok" aria-hidden="true"></span><code>web-01</code><small>online · 23 ms</small></li>
+        <li style="--i:1"><span class="dot ok" aria-hidden="true"></span><code>db-01</code><small>online · 8 ms</small></li>
+        <li style="--i:2"><span class="dot warn" aria-hidden="true"></span><code>mail-01</code><small>high CPU · 71 %</small></li>
+        <li style="--i:3"><span class="dot ok" aria-hidden="true"></span><code>backup-01</code><small>idle · next run 03:00</small></li>
+      </ul>
+      <p class="muted">Green lights pulse like a heartbeat; the warning light blinks (<code>@keyframes</code> + <code>animation-iteration-count: infinite</code>).</p>
+    </section>
+  </main>
+
+  <footer>Data is invented for practice · Prince Deepak · The Odin Project – Advanced HTML &amp; CSS</footer>
+  <script src="script.js"></script>
+</body>
+</html>

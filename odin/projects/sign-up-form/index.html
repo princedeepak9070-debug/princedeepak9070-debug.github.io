@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StackNest – Create your account</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="brand-side" aria-label="StackNest">
+      <div class="logo">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 32a8 8 0 0 1-1.2-15.9A10 10 0 0 1 30 14a7 7 0 0 1-1 18z"/></svg>
+        <span>StackNest</span>
+      </div>
+      <svg class="art" viewBox="0 0 300 180" aria-hidden="true">
+        <!-- three servers in a rack, with status lights -->
+        <g fill="none" stroke="#f8efdc" stroke-width="3">
+          <rect x="70" y="30" width="160" height="34" rx="6"/><rect x="70" y="74" width="160" height="34" rx="6"/><rect x="70" y="118" width="160" height="34" rx="6"/>
+        </g>
+        <g fill="#f8efdc"><circle cx="92" cy="47" r="5"/><circle cx="92" cy="91" r="5"/><circle cx="92" cy="135" r="5"/></g>
+        <g stroke="rgba(255,255,255,.45)" stroke-width="3" stroke-linecap="round"><line x1="150" y1="47" x2="210" y2="47"/><line x1="150" y1="91" x2="210" y2="91"/><line x1="150" y1="135" x2="210" y2="135"/></g>
+      </svg>
+      <p class="quote">“Your first server, online in minutes.”</p>
+    </aside>
+
+    <main class="form-side">
+      <section class="intro">
+        <p>Thousands of students and small teams use <strong>StackNest</strong> to launch servers, store files and back up projects – without a credit card.</p>
+        <p><strong>Join them today. It takes one minute.</strong></p>
+      </section>
+
+      <form id="signup" class="card" novalidate>
+        <h1>Create your free account</h1>
+        <div class="grid">
+          <div class="field">
+            <label for="first">First name</label>
+            <input id="first" name="first_name" autocomplete="given-name" required>
+            <small class="error">Please enter your first name.</small>
+          </div>
+          <div class="field">
+            <label for="last">Last name</label>
+            <input id="last" name="last_name" autocomplete="family-name" required>
+            <small class="error">Please enter your last name.</small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" autocomplete="email" required>
+            <small class="error">Use a valid email, e.g. name@mail.com.</small>
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="opt">(optional)</span></label>
+            <input id="phone" type="tel" name="phone" autocomplete="tel" pattern="\+?[0-9 ]{8,15}">
+            <small class="error">Digits only, 8–15 numbers.</small>
+          </div>
+          <div class="field">
+            <label for="pw">Password</label>
+            <input id="pw" type="password" name="password" autocomplete="new-password" minlength="8" required>
+            <small class="hint">At least 8 characters.</small>
+            <small class="error">Password must be at least 8 characters.</small>
+          </div>
+          <div class="field">
+            <label for="pw2">Confirm password</label>
+            <input id="pw2" type="password" name="password_confirm" autocomplete="new-password" required>
+            <small class="error" id="pw2-error">Passwords do not match.</small>
+          </div>
+        </div>
+      </form>
+
+      <section class="actions">
+        <button type="submit" form="signup">Create account</button>
+        <p>Already have an account? <a href="#">Log in</a></p>
+        <p id="status" class="status" role="status"></p>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

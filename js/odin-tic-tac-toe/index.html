@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe – vs. computer · Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <p class="eyebrow">The Odin Project · Factory Functions and the Module Pattern</p>
+      <h1>Tic Tac Toe <span>vs. a friend or the computer</span></h1>
+    </header>
+
+    <div class="layout">
+      <section class="game" aria-label="Game">
+        <form class="names" id="namesForm">
+          <label><span class="mark x">X</span><input id="nameX" value="Prince" maxlength="14" aria-label="Name of player X"></label>
+          <label><span class="mark o">O</span><input id="nameO" value="Guest" maxlength="14" aria-label="Name of player O"></label>
+          <button class="btn ghost" type="submit">Save names</button>
+          <label class="bot-toggle"><input type="checkbox" id="botMode"> O is the computer 🤖</label>
+        </form>
+
+        <p class="status" id="status" role="status">Prince's turn (X)</p>
+        <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board"></div>
+
+        <div class="controls">
+          <button class="btn" id="nextBtn" type="button">Next round</button>
+          <button class="btn ghost" id="resetBtn" type="button">Reset match</button>
+        </div>
+      </section>
+
+      <aside class="report" aria-label="Match report">
+        <h2>Match report</h2>
+        <div class="score">
+          <div><span id="labelX">Prince</span><b id="scoreX">0</b></div>
+          <div><span>Ties</span><b id="scoreT">0</b></div>
+          <div><span id="labelO">Guest</span><b id="scoreO">0</b></div>
+        </div>
+        <div class="share" aria-label="Share of rounds won">
+          <i class="sx" id="barX"></i><i class="st" id="barT"></i><i class="so" id="barO"></i>
+        </div>
+        <p class="hint" id="shareText">No rounds played yet.</p>
+
+        <h3>Round log</h3>
+        <table class="log">
+          <thead><tr><th scope="col">#</th><th scope="col">Result</th><th scope="col">Moves</th></tr></thead>
+          <tbody id="logBody"><tr class="none"><td colspan="3">Finished rounds appear here.</td></tr></tbody>
+        </table>
+        <p class="hint">Tip: open the console and try <code>GameController.playRound(4)</code> or <code>Bot.chooseMove(Gameboard.getBoard(), "O")</code>.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap foot">Prince Deepak · Web Technologies, ISMA University of Applied Sciences</footer>
+  <script src="script.js"></script>
+</body>
+</html>

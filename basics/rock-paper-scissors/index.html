@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock Paper Scissors – Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">The Odin Project · JavaScript Basics · Revisiting Rock Paper Scissors</p>
+    <h1>Rock Paper Scissors <span>first to 3 wins – with streaks and stats</span></h1>
+
+    <div class="layout">
+      <section class="card play" aria-label="Game">
+        <div class="score">
+          <div><span>You</span><b id="humanScore">0</b></div>
+          <div class="vs">vs</div>
+          <div><span>Computer</span><b id="computerScore">0</b></div>
+        </div>
+        <p class="message" id="message" role="status">Pick your move to start.</p>
+        <div class="moves" role="group" aria-label="Your move">
+          <button type="button" data-choice="rock"><span aria-hidden="true">✊</span>Rock</button>
+          <button type="button" data-choice="paper"><span aria-hidden="true">✋</span>Paper</button>
+          <button type="button" data-choice="scissors"><span aria-hidden="true">✌️</span>Scissors</button>
+        </div>
+        <button type="button" class="again" id="againBtn" hidden>Play again</button>
+        <p class="small"><a href="console.html">See the first console version →</a></p>
+      </section>
+
+      <aside class="card stats" aria-label="Statistics">
+        <h2>Stats</h2>
+        <dl class="kpis">
+          <div><dt>Rounds</dt><dd id="statRounds">0</dd></div>
+          <div><dt>Win rate</dt><dd id="statRate">–</dd></div>
+          <div><dt>Ties</dt><dd id="statTies">0</dd></div>
+          <div><dt id="streakLabel">Win streak</dt><dd id="statStreak">0</dd></div>
+        </dl>
+        <h3>Your choices</h3>
+        <div class="bars" id="choiceBars"></div>
+        <h3>Last rounds</h3>
+        <ol class="log" id="log"><li class="none">No rounds yet.</li></ol>
+      </aside>
+    </div>
+  </main>
+  <footer class="wrap foot">Prince Deepak · Web Technologies, ISMA University of Applied Sciences</footer>
+  <script src="script.js"></script>
+</body>
+</html>

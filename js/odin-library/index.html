@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Shelf – Library project · Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <p class="eyebrow">The Odin Project · Objects and Object Constructors</p>
+        <h1>Tech Shelf <span>books for a future IT pro</span></h1>
+      </div>
+      <button class="btn" id="newBookBtn" type="button">+ New book</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Summary "KPI" tiles – recalculated from the myLibrary array -->
+    <section class="kpis" aria-label="Reading statistics">
+      <div class="kpi"><span>Books</span><b id="statBooks">0</b></div>
+      <div class="kpi"><span>Read</span><b id="statRead">0</b></div>
+      <div class="kpi"><span>Pages read</span><b id="statPages">0</b></div>
+      <div class="kpi wide">
+        <span>Progress</span>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><i></i></div>
+        <small id="statPercent">0 % of books finished</small>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Filter and sort">
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" class="chip active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="read">Read</button>
+        <button type="button" class="chip" data-filter="unread">To read</button>
+      </div>
+      <label class="find"><span class="sr-only">Search</span>
+        <input id="searchInput" type="search" placeholder="🔎 Search title or author">
+      </label>
+      <label class="sort">Sort by
+        <select id="sortSelect">
+          <option value="added">Date added</option>
+          <option value="title">Title (A–Z)</option>
+          <option value="pages">Pages (most first)</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="library" class="library" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden>No books here yet. Click <b>+ New book</b> to add one.</p>
+  </main>
+
+  <footer class="foot wrap">Prince Deepak · Web Technologies, ISMA University of Applied Sciences · plain HTML, CSS &amp; JavaScript</footer>
+
+  <dialog id="bookDialog" aria-labelledby="dialogTitle">
+    <form id="bookForm" method="dialog">
+      <h2 id="dialogTitle">Add a book</h2>
+      <label>Title <input name="title" required maxlength="80" autocomplete="off"></label>
+      <label>Author <input name="author" required maxlength="60" autocomplete="off"></label>
+      <div class="row">
+        <label>Pages <input name="pages" type="number" min="1" max="5000" required></label>
+        <label>Topic
+          <select name="topic">
+            <option>Linux</option>
+            <option>Networking</option>
+            <option>Programming</option>
+            <option>Databases</option>
+            <option>IT operations</option>
+            <option>Other</option>
+          </select>
+        </label>
+      </div>
+      <label class="check"><input name="read" type="checkbox"> I have already read it</label>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn">Add book</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

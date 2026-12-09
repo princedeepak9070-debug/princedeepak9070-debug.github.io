@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 13: Frameworks and Preprocessors – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.fw pre{margin:0;background:#220d18;color:#ede5e8;padding:10px;border-radius:8px;font-size:.8rem}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 13 of 20</p>
+      <h1>Frameworks and Preprocessors</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>CSS frameworks (Bootstrap, Tailwind) give ready-made classes and components. Preprocessors (Sass, Less) add features like nesting, mixins and functions and compile to normal CSS. They save time but you should understand plain CSS first.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Bootstrap: ready components (navbars, cards, grids).</li>
+        <li>Tailwind: small utility classes such as p-4, text-center, bg-indigo-600.</li>
+        <li>Sass: nesting, variables, mixins and partials; compiled to .css.</li>
+        <li>Many Sass features (variables, nesting) now exist in plain CSS too.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="fw">
+        <pre>/* Sass (SCSS) */
+        $brand: #db1866;
+        .card {
+          padding: 1rem;
+          h3 { color: $brand; }
+        }</pre>
+        <pre>/* compiled CSS */
+        .card {
+          padding: 1rem;
+        }
+        .card h3 {
+          color: #db1866;
+        }</pre>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;fw&quot;&gt;
+&lt;pre&gt;/* Sass (SCSS) */
+$brand: #db1866;
+.card {
+  padding: 1rem;
+  h3 { color: $brand; }
+}&lt;/pre&gt;
+&lt;pre&gt;/* compiled CSS */
+.card {
+  padding: 1rem;
+}
+.card h3 {
+  color: #db1866;
+}&lt;/pre&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.fw{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fw pre{margin:0;background:#220d18;color:#ede5e8;padding:10px;border-radius:8px;font-size:.8rem}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>What does a preprocessor do?</summary><p>It turns extra syntax (like Sass) into plain CSS that browsers understand.</p></details>
+      <details><summary>Why learn plain CSS before a framework?</summary><p>So you can fix problems and customise the framework instead of fighting it.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../12-browser-compatibility/index.html">← Browser Compatibility</a><a href="../14-form-basics/index.html">Form Basics →</a></nav>
+  </main>
+</body>
+</html>

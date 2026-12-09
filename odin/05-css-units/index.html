@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5: CSS Units – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .units p{margin:4px 0;background:#faf5f7;padding:4px 8px;border-radius:6px}.units .px{font-size:16px}.units .rem{font-size:1.25rem}.units .vw{font-size:clamp(14px,2.2vw,24px)}.units .w{width:60%;background:#db1866;color:#fff}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 5 of 20</p>
+      <h1>CSS Units</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>CSS has absolute units (px) and relative units (em, rem, %, vw, vh). Relative units make pages scale with the user&#x27;s font size or the screen size, which is better for accessibility and responsive design.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>px is fixed; good for borders and small details.</li>
+        <li>em is relative to the element&#x27;s own (or parent&#x27;s) font size and compounds when nested.</li>
+        <li>rem is relative to the root (html) font size – the safest choice for font sizes and spacing.</li>
+        <li>vw and vh are 1% of the viewport width and height.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="units">
+          <p class="px">16px – always the same size</p>
+          <p class="rem">1.25rem – grows if the user sets a bigger font</p>
+          <p class="vw">2.2vw – changes with the window width</p>
+          <p class="w">width: 60% of the parent box</p>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;units&quot;&gt;
+  &lt;p class=&quot;px&quot;&gt;16px – always the same size&lt;/p&gt;
+  &lt;p class=&quot;rem&quot;&gt;1.25rem – grows if the user sets a bigger font&lt;/p&gt;
+  &lt;p class=&quot;vw&quot;&gt;2.2vw – changes with the window width&lt;/p&gt;
+  &lt;p class=&quot;w&quot;&gt;width: 60% of the parent box&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.units p{margin:4px 0;background:#faf5f7;padding:4px 8px;border-radius:6px}
+.units .px{font-size:16px}
+.units .rem{font-size:1.25rem}
+.units .vw{font-size:clamp(14px,2.2vw,24px)}
+.units .w{width:60%;background:#db1866;color:#fff}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Why is rem usually better than em for font sizes?</summary><p>rem always refers to the root size, so nested elements do not grow unexpectedly.</p></details>
+      <details><summary>What is 50vh?</summary><p>Half of the height of the browser window.</p></details>
+      <details><summary>When is px still fine?</summary><p>For things that should not scale, like a 1px border.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../04-default-styles/index.html">← Default Styles</a><a href="../06-more-text-styles/index.html">More Text Styles →</a></nav>
+  </main>
+</body>
+</html>

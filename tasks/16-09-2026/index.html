@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profile page of Prince Deepak – Computer Systems student at ISMA in Riga.">
+  <meta name="author" content="Prince Deepak">
+  <title>Prince Deepak – Profile</title>
+  <style>
+    body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; max-width: 880px; margin: 0 auto; padding: 0 20px 40px; line-height: 1.65; color: #2a1020; background: #fbf7f4; }
+    header { border-left: 10px solid #c2185b; background: #fff; padding: 26px 26px 16px; margin-top: 24px; box-shadow: 0 2px 0 #ead9cf; }
+    header h1 { margin: 0; font-family: Georgia, serif; font-size: 2.2rem; color: #2a1020; }
+    header p { margin: 2px 0 14px; color: #7a5a66; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav a { color: #fff; background: #c2185b; padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+    nav a:hover { background: #8c1042; }
+    section, article, aside { padding: 6px 4px 14px; margin-top: 26px; border-top: 3px solid #2a1020; }
+    h2 { font-family: Georgia, serif; color: #c2185b; margin: 12px 0 8px; }
+    h2::after { content: ""; display: block; width: 46px; height: 4px; background: #e0a100; margin-top: 4px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; background: #fff; }
+    th, td { border-bottom: 1px solid #ead9cf; padding: 7px 10px; text-align: left; vertical-align: top; }
+    th { background: #2a1020; color: #fbe9c4; }
+    caption { font-style: italic; text-align: left; padding-bottom: 6px; color: #7a5a66; }
+    code, kbd, samp { background: #f3e6ec; padding: 1px 5px; border-radius: 3px; font-size: 0.9em; }
+    pre { background: #2a1020; color: #fbe9c4; padding: 12px 16px; border-radius: 6px; overflow-x: auto; }
+    pre code { background: none; }
+    kbd { border: 1px solid #c9a9b6; border-bottom-width: 3px; background: #fff; }
+    dt { font-weight: 700; margin-top: 8px; color: #8c1042; }
+    dd { margin-left: 18px; }
+    aside { background: #fff6dc; border-top-color: #e0a100; padding: 6px 18px 14px; }
+    figure { float: right; margin: 0 0 10px 18px; text-align: center; }
+    figcaption { font-size: 0.8rem; color: #7a5a66; }
+    blockquote { margin: 14px 0; padding: 8px 18px; border-left: 4px solid #e0a100; background: #fff; font-style: italic; }
+    footer { margin-top: 30px; color: #7a5a66; font-size: 0.9rem; text-align: center; }
+    @media (max-width: 560px) { figure { float: none; margin: 0 0 12px; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Prince Deepak</h1>
+    <p>Computer Systems student · <abbr title="Information Systems Management Institute">ISMA</abbr>, Riga · aspiring software developer</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#studies">Studies</a>
+      <a href="#skills">Skills</a>
+      <a href="#project">Project</a>
+      <a href="#contact">Contact</a>
+      <a href="#tags">Tags used</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="about">
+      <h2>About me</h2>
+      <figure>
+        <svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Initials PD">
+          <circle cx="60" cy="60" r="58" fill="#c2185b"/>
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#e0a100" stroke-width="3"/>
+          <text x="60" y="74" text-anchor="middle" font-size="40" font-weight="700" fill="#fff" font-family="Georgia, serif">PD</text>
+        </svg>
+        <figcaption>Prince D. – <q>printf("hello");</q></figcaption>
+      </figure>
+      <p>Hi! I am <strong>Prince Deepak</strong>, from Kerala in India, and I study <strong>Computer Systems</strong> at ISMA in Riga, Latvia. I started my studies in <time datetime="2023-09">2023</time>.</p>
+      <p>Before I moved into computing I worked as a <em>restaurant manager</em> in Thodupuzha and as a <em>senior chef</em> in Riga. A busy kitchen taught me to plan, keep calm and get the details right – the same skills I now use when I write code. My goal is to become a <mark>software developer</mark>.</p>
+      <p>My first language is Malayalam and I use English every day (IELTS band 6.5). In my free time I play the <strong>drums</strong> and the <strong>piano</strong>, travel and try new recipes.</p>
+      <blockquote cite="https://en.wikipedia.org/wiki/Kent_Beck">
+        <p>“Make it work, make it right, make it fast.”</p>
+        <footer>– <cite>Kent Beck</cite></footer>
+      </blockquote>
+    </section>
+
+    <section id="studies">
+      <h2>My studies</h2>
+      <dl>
+        <dt>Programme</dt>
+        <dd>Computer Systems</dd>
+        <dt>School</dt>
+        <dd>ISMA University of Applied Sciences, Riga, Latvia</dd>
+        <dt>Years</dt>
+        <dd><time datetime="2023">2023</time> – present</dd>
+        <dt>Before that</dt>
+        <dd>Higher secondary education, St. Augustine's HSS Karinkunnam, Kerala (<time datetime="2021">2021</time> – <time datetime="2022">2022</time>)</dd>
+      </dl>
+
+      <h3>Study areas I enjoy</h3>
+      <table>
+        <caption>What I learn and where I used it</caption>
+        <thead>
+          <tr><th scope="col">Area</th><th scope="col">What I learn</th><th scope="col">Used in</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Programming in C</td><td>Variables, loops, functions, pointers, files</td><td>My bill calculator below</td></tr>
+          <tr><td>Machine Learning</td><td>Python, Pandas, scikit-learn models</td><td>My ML mini project</td></tr>
+          <tr><td>Cyber security</td><td>Risk, threats, cryptography, incident response</td><td>My Security+ mini project</td></tr>
+          <tr><td>Web development</td><td>HTML, CSS and JavaScript</td><td>This page</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3"><small>Course this semester: Web Technologies</small></td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li><strong>Programming:</strong> C, Python basics</li>
+        <li><strong>Tools:</strong> Microsoft Word, social media, business informatics</li>
+        <li><strong>Web:</strong> HTML and CSS <ins>(new this semester)</ins></li>
+        <li><strong>Soft skills:</strong> teamwork, leadership, time management, communication</li>
+      </ul>
+      <p>C: <progress value="60" max="100">60%</progress> · HTML: <progress value="40" max="100">40%</progress></p>
+      <p>A shortcut I use every day: <kbd>Ctrl</kbd> + <kbd>S</kbd> – save early, save often.</p>
+      <p>Salt is NaCl, water is H<sub>2</sub>O, and an <code>int</code> of 4 bytes holds up to 2<sup>31</sup> − 1.</p>
+    </section>
+
+    <article id="project">
+      <h2>My project: a restaurant bill calculator in C</h2>
+      <p>In my C programming course I wrote a small program that I could have used at work: it adds up the dishes on a table, adds the service charge and prints the total.</p>
+      <ol>
+        <li>The waiter types the price of each dish, then 0 to finish.</li>
+        <li>The program adds the prices in a loop.</li>
+        <li>It adds 10 % service and prints the bill.</li>
+      </ol>
+      <p>The heart of the program looks like this:</p>
+      <pre><code>float price, total = 0;
+do {
+    scanf("%f", &amp;price);
+    total += price;
+} while (price != 0);
+printf("Total with service: %.2f EUR\n", total * 1.10);</code></pre>
+      <p>When I run it, the output is: <samp>Total with service: 38.50 EUR</samp></p>
+      <p>The variable <var>total</var> holds the sum. My first version used an <del>int</del> and lost the cents – now it is a <code>float</code>.</p>
+    </article>
+
+    <aside>
+      <h3>Fun fact</h3>
+      <p>The C language was created by Dennis Ritchie at Bell Labs in <time datetime="1972">1972</time>, and it is still used inside operating systems today.</p>
+    </aside>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <address>
+        Email: <a href="mailto:princedeepak9070@gmail.com">princedeepak9070@gmail.com</a><br>
+        ISMA University of Applied Sciences, Riga, Latvia
+      </address>
+    </section>
+
+    <hr>
+
+    <section id="tags">
+      <h2>Tags used on this page</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Tag</th><th scope="col">What it does</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>&lt;!DOCTYPE&gt;</code>, <code>&lt;html&gt;</code></td><td>Says this is an HTML5 page; the root element of everything.</td></tr>
+          <tr><td><code>&lt;head&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;title&gt;</code>, <code>&lt;style&gt;</code></td><td>Information about the page: encoding, mobile view, description, author, tab title and CSS.</td></tr>
+          <tr><td><code>&lt;body&gt;</code></td><td>Everything visible on the page.</td></tr>
+          <tr><td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></td><td>Page areas: top, menu, main content and bottom.</td></tr>
+          <tr><td><code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code></td><td>A themed part of the page, a stand-alone piece (my project) and side information (fun fact).</td></tr>
+          <tr><td><code>&lt;h1&gt;</code>, <code>&lt;h2&gt;</code>, <code>&lt;h3&gt;</code></td><td>Headings, from the most important down.</td></tr>
+          <tr><td><code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code></td><td>A paragraph, a line break and a thematic break (horizontal line).</td></tr>
+          <tr><td><code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;small&gt;</code></td><td>Important, stressed, highlighted and small print text.</td></tr>
+          <tr><td><code>&lt;ins&gt;</code>, <code>&lt;del&gt;</code></td><td>Text that was added and text that was removed.</td></tr>
+          <tr><td><code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code></td><td>Subscript (H<sub>2</sub>O) and superscript (2<sup>31</sup>).</td></tr>
+          <tr><td><code>&lt;a&gt;</code></td><td>A link – to a section of the page or to an email address.</td></tr>
+          <tr><td><code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, <code>&lt;li&gt;</code></td><td>Bullet list, numbered list and list items.</td></tr>
+          <tr><td><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td><td>A description list: terms and their descriptions (my studies).</td></tr>
+          <tr><td><code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></td><td>A table with a title, header, body, footer, rows, header cells and data cells.</td></tr>
+          <tr><td><code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>, <code>&lt;svg&gt;</code></td><td>A picture with a caption; the picture is drawn with SVG (my initials).</td></tr>
+          <tr><td><code>&lt;blockquote&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;cite&gt;</code></td><td>A long quote, a short inline quote and the name of the source.</td></tr>
+          <tr><td><code>&lt;abbr&gt;</code></td><td>An abbreviation – hover over “ISMA” to see the full name.</td></tr>
+          <tr><td><code>&lt;time&gt;</code></td><td>A date that computers can read.</td></tr>
+          <tr><td><code>&lt;progress&gt;</code></td><td>A progress bar – how far I am with each skill.</td></tr>
+          <tr><td><code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code></td><td>Code in a monospace font; pre keeps the line breaks and spaces.</td></tr>
+          <tr><td><code>&lt;kbd&gt;</code>, <code>&lt;samp&gt;</code>, <code>&lt;var&gt;</code></td><td>Keyboard keys, program output and a variable name.</td></tr>
+          <tr><td><code>&lt;address&gt;</code></td><td>Contact information.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Web Technologies · Task for <time datetime="2026-09-16">16.09.2026</time> · Prince Deepak</p>
+  </footer>
+
+</body>
+</html>

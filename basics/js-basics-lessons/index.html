@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Basics – my notes · Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f9f6f7; --bg2:#f3ecee; --card:#fff; --ink:#301322; --muted:#5d454e; --line:#e7dade; --accent:#c18100; --accent-ink:#704d06; --teal:#277ba5; --code:#3d1e2e; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:400 1rem/1.65 "DM Sans",system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { width:min(980px,92vw); margin-inline:auto; }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    header { background:var(--ink); color:var(--bg); padding:2.4rem 0 2rem; }
+    .eyebrow { margin:0 0 .4rem; font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:var(--accent); font-weight:600; }
+    h1 { margin:0; font:800 clamp(2rem,5vw,2.9rem)/1.1 "Sora",Georgia,serif; }
+    header p.lead { color:#d8d1d3; max-width:62ch; margin:.8rem 0 0; }
+    nav.toc { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.4rem 0 0; }
+    nav.toc a { color:var(--bg); text-decoration:none; font-size:.86rem; border:1px solid #55313f; padding:.35rem .8rem; border-radius:999px; }
+    nav.toc a:hover { border-color:var(--accent); color:var(--accent); }
+    section.lesson { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.6rem 1.7rem; margin:1.6rem 0; }
+    .num { font:800 .85rem "Sora",serif; color:var(--accent-ink); }
+    h2 { margin:.2rem 0 .6rem; font:700 1.7rem/1.2 "Sora",Georgia,serif; }
+    h3 { margin:1.2rem 0 .4rem; font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--teal); }
+    ul { margin:.3rem 0; padding-left:1.2rem; } li { margin:.25rem 0; }
+    pre { margin:0; background:var(--code); color:#f4edef; padding:1rem 1.1rem; border-radius:12px 12px 0 0; overflow:auto; font:400 .86rem/1.55 "Fira Code",Menlo,monospace; }
+    .out { background:#24111a; color:#91d4f6; font:400 .84rem/1.5 "Fira Code",Menlo,monospace; padding:.8rem 1.1rem; border-radius:0 0 12px 12px; min-height:2.6rem; white-space:pre-wrap; }
+    .out:empty::before { content:"Output appears here after you click Run."; color:#755662; }
+    .run { margin:.6rem 0 0; font:600 .88rem "DM Sans",sans-serif; background:var(--accent); color:var(--ink); border:0; padding:.5rem 1rem; border-radius:999px; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.4rem; }
+    th, td { text-align:left; padding:.55rem .6rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { background:var(--bg2); font-size:.78rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+    details { margin-top:.5rem; background:var(--bg2); border-radius:10px; padding:.6rem .9rem; }
+    summary { cursor:pointer; font-weight:600; }
+    .projects { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.6rem 0; }
+    .projects a { display:block; background:var(--ink); color:var(--bg); text-decoration:none; border-radius:16px; padding:1.3rem 1.4rem; }
+    .projects a b { display:block; font:700 1.3rem "Sora",serif; color:var(--accent); }
+    .projects a:hover { outline:3px solid var(--accent); }
+    footer { color:var(--muted); font-size:.85rem; padding:1rem 0 2.5rem; }
+    @media (max-width:640px){ .projects{grid-template-columns:1fr;} section.lesson{padding:1.2rem;} }
+  </style>
+
+  <style>
+    .sandbox { margin-top:.8rem; border:2px dashed var(--line); border-radius:12px; padding:1rem; transition:background .2s; color:var(--muted); }
+    .sandbox h4 { margin:0 0 .5rem; color:var(--ink); font:700 1.1rem "Sora",serif; }
+    .sandbox button { font:600 .9rem "DM Sans",sans-serif; background:var(--ink); color:var(--bg); border:0; padding:.5rem 1rem; border-radius:8px; cursor:pointer; }
+    .projects a code { background:rgba(255,255,255,.1); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="eyebrow">The Odin Project · Foundations · Task for 28.10.2026</p>
+      <h1>JavaScript Basics</h1>
+      <p class="lead">My notes for every lesson in JavaScript Basics: a short explanation in my own words, the key points and a code example you can run right here (open DevTools to see the console too). The examples use small IT data – servers, tickets, scores and cities.</p>
+      <nav class="toc" aria-label="Lessons">
+<a href="#variables">1 · Variables and Operators</a>
+<a href="#node">2 · Installing Node.js</a>
+<a href="#types">3 · Data Types and Conditionals</a>
+<a href="#devtools">4 · JavaScript Developer Tools</a>
+<a href="#functions">5 · Function Basics</a>
+<a href="#problem">6 · Problem Solving</a>
+<a href="#errors">7 · Understanding Errors</a>
+<a href="#clean">8 · Clean Code</a>
+<a href="#loops">9 · Loops and Arrays</a>
+<a href="#dom">10 · DOM Manipulation and Events</a>
+<a href="#objects">11 · Object Basics</a>
+<a href="#projects">Projects</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="lesson" id="variables">
+      <span class="num">LESSON 1</span>
+      <h2>Variables and Operators</h2>
+      <p>A variable is a named box for a value. I use <code>const</code> by default and <code>let</code> when the value must change; old <code>var</code> is avoided. Operators do maths and build new values.</p>
+      <h3>Key points</h3>
+      <ul><li><code>+ - * / % **</code> for maths; <code>%</code> gives the remainder.</li><li><code>++</code>, <code>+=</code> and <code>-=</code> update a value.</li><li>Template literals: <code>`Total: ${sum} €`</code>.</li><li>Watch out: <code>"5" + 2</code> is <code>"52"</code> but <code>"5" * 2</code> is <code>10</code>.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-variables">const costPerServer = 2.5;            // € per day
+let servers = 140;
+servers += 12;                        // 12 new servers this week
+const dailyCost = costPerServer * servers;
+log(`Servers: ${servers}, cost: ${dailyCost} € per day`);
+log(&quot;Remainder of 152 / 24 per rack:&quot;, servers % 24);
+log(&#x27;&quot;5&quot; + 2  =&#x27;, &quot;5&quot; + 2);
+log(&#x27;&quot;5&quot; * 2  =&#x27;, &quot;5&quot; * 2);</pre>
+      <div class="out" id="out-variables"></div>
+      <button class="run" data-run="variables" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="node">
+      <span class="num">LESSON 2</span>
+      <h2>Installing Node.js and Running JavaScript Code</h2>
+      <p>JavaScript can run in two places: inside the browser and in Node.js on my computer. I installed Node with nvm and run a file with <code>node file.js</code>. In the browser, a script is linked with <code>&lt;script src="script.js" defer&gt;</code>.</p>
+      <h3>Key points</h3>
+      <ul><li>Browser: a script tag at the end of body, or in head with <code>defer</code>.</li><li>Node: <code>node --version</code> checks the install, <code>node app.js</code> runs a file.</li><li><code>console.log()</code> prints to the console in both.</li><li>The browser has <code>document</code> and <code>window</code>; Node does not.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-node">log(&quot;Where am I running?&quot;,
+    typeof window !== &quot;undefined&quot; ? &quot;in the browser&quot; : &quot;in Node.js&quot;);
+log(&quot;Today is&quot;, new Date().toLocaleDateString(&quot;en-GB&quot;));</pre>
+      <div class="out" id="out-node"></div>
+      <button class="run" data-run="node" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="types">
+      <span class="num">LESSON 3</span>
+      <h2>Data Types and Conditionals</h2>
+      <p>JavaScript has 8 data types: number, bigint, string, boolean, null, undefined, symbol and object. Conditionals choose what code runs: <code>if / else if / else</code>, <code>switch</code> and the ternary operator.</p>
+      <h3>Key points</h3>
+      <ul><li><code>typeof</code> shows a value's type.</li><li>Use strict equality <code>===</code> – it does not change types like <code>==</code> does.</li><li>Logical operators: <code>&amp;&amp;</code> (and), <code>||</code> (or), <code>!</code> (not).</li><li>Falsy values: <code>0, "", null, undefined, NaN, false</code>. Everything else is truthy.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-types">const score = 74;
+let grade;
+if (score &gt;= 90) grade = &quot;A&quot;;
+else if (score &gt;= 75) grade = &quot;B&quot;;
+else if (score &gt;= 60) grade = &quot;C&quot;;
+else grade = &quot;F&quot;;
+log(`Score ${score} → grade ${grade}`);
+log(&quot;typeof 74:&quot;, typeof 74, &quot;| typeof &#x27;74&#x27;:&quot;, typeof &quot;74&quot;);
+log(&quot;74 == &#x27;74&#x27;:&quot;, 74 == &quot;74&quot;, &quot;| 74 === &#x27;74&#x27;:&quot;, 74 === &quot;74&quot;);
+log(score &gt;= 60 ? &quot;Passed&quot; : &quot;Try again&quot;);</pre>
+      <div class="out" id="out-types"></div>
+      <button class="run" data-run="types" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="devtools">
+      <span class="num">LESSON 4</span>
+      <h2>JavaScript Developer Tools</h2>
+      <p>Chrome DevTools is where I test and debug. The <b>Elements</b> tab shows and edits HTML/CSS live, the <b>Console</b> runs JavaScript and shows errors, and the <b>Sources</b> tab lets me pause code with breakpoints and step through it line by line.</p>
+      <h3>Key points</h3>
+      <ul><li>Open with F12 or Cmd + Option + I.</li><li><code>console.table()</code> shows arrays of objects as a table – great for data.</li><li>A breakpoint (or the <code>debugger;</code> keyword) pauses the code so I can check variables.</li><li>The device toolbar tests phone sizes.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-devtools">const rows = [
+  { city: &quot;Riga&quot;, temp: 2 },
+  { city: &quot;Chennai&quot;, temp: 31 },
+  { city: &quot;Oslo&quot;, temp: -3 },
+];
+console.table(rows);   // open DevTools to see the table
+log(&quot;Opened DevTools? console.table(rows) printed a table there.&quot;);
+log(&quot;Warmest:&quot;, rows.reduce((a, b) =&gt; (b.temp &gt; a.temp ? b : a)).city);</pre>
+      <div class="out" id="out-devtools"></div>
+      <button class="run" data-run="devtools" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="functions">
+      <span class="num">LESSON 5</span>
+      <h2>Function Basics</h2>
+      <p>A function is a reusable block of code. It takes <b>parameters</b>, I call it with <b>arguments</b>, and it gives a value back with <code>return</code>. Arrow functions are a shorter way to write small functions.</p>
+      <h3>Key points</h3>
+      <ul><li>Function declaration: <code>function add(a, b) { return a + b; }</code></li><li>Arrow function: <code>const add = (a, b) =&gt; a + b;</code></li><li>Default parameters: <code>function greet(name = "friend")</code></li><li>A function without <code>return</code> gives back <code>undefined</code>.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-functions">function average(numbers) {
+  const total = numbers.reduce((sum, n) =&gt; sum + n, 0);
+  return total / numbers.length;
+}
+const percent = (part, whole) =&gt; Math.round((part / whole) * 100);
+const greet = (name = &quot;friend&quot;) =&gt; `Hello, ${name}!`;
+
+log(&quot;Average of [4, 8, 15]:&quot;, average([4, 8, 15]));
+log(&quot;37 of 50 is&quot;, percent(37, 50) + &quot; %&quot;);
+log(greet(), greet(&quot;Prince&quot;));</pre>
+      <div class="out" id="out-functions"></div>
+      <button class="run" data-run="functions" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="problem">
+      <span class="num">LESSON 6</span>
+      <h2>Problem Solving</h2>
+      <p>Before coding I make sure I understand the problem, then plan it in plain words (pseudocode), then split it into small steps and solve them one by one. The classic example is FizzBuzz.</p>
+      <h3>Key points</h3>
+      <ul><li>1. Understand the problem – can I explain it simply?</li><li>2. Plan: what is the input, the output, and the steps?</li><li>3. Write pseudocode, then turn each line into code.</li><li>4. Test with small examples, including edge cases.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-problem">// Pseudocode: for every number from 1 to 15
+//   if divisible by 3 and 5 → &quot;FizzBuzz&quot;
+//   else if by 3 → &quot;Fizz&quot;, else if by 5 → &quot;Buzz&quot;
+//   else → the number
+const out = [];
+for (let i = 1; i &lt;= 15; i++) {
+  if (i % 15 === 0) out.push(&quot;FizzBuzz&quot;);
+  else if (i % 3 === 0) out.push(&quot;Fizz&quot;);
+  else if (i % 5 === 0) out.push(&quot;Buzz&quot;);
+  else out.push(i);
+}
+log(out.join(&quot;, &quot;));</pre>
+      <div class="out" id="out-problem"></div>
+      <button class="run" data-run="problem" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="errors">
+      <span class="num">LESSON 7</span>
+      <h2>Understanding Errors</h2>
+      <p>Error messages are helpful, not scary. They tell me the <b>type</b> of error, a <b>message</b> and the <b>file and line number</b>. The common ones are SyntaxError, ReferenceError and TypeError. <code>try / catch</code> handles an error without crashing.</p>
+      <h3>Key points</h3>
+      <ul><li>SyntaxError – the code is written wrong (a missing bracket).</li><li>ReferenceError – using a variable that doesn't exist.</li><li>TypeError – using a value the wrong way, like calling a number as a function.</li><li>Read the first error first; the others often come from it.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-errors">try {
+  const total = salez * 2;      // typo on purpose
+} catch (err) {
+  log(err.name + &quot;:&quot;, err.message);
+}
+try {
+  const n = 5;
+  n();                           // a number is not a function
+} catch (err) {
+  log(err.name + &quot;:&quot;, err.message);
+}
+log(&quot;The page did not crash – try/catch handled both.&quot;);</pre>
+      <div class="out" id="out-errors"></div>
+      <button class="run" data-run="errors" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="clean">
+      <span class="num">LESSON 8</span>
+      <h2>Clean Code</h2>
+      <p>Clean code is easy for other people (and future me) to read. Good names matter most, then consistent formatting, small functions that do one thing, and comments that explain <i>why</i>, not <i>what</i>.</p>
+      <h3>Key points</h3>
+      <ul><li>Names describe the value: <code>totalTickets</code>, not <code>x</code>.</li><li>camelCase for variables and functions; <code>UPPER_CASE</code> for fixed constants.</li><li>One job per function.</li><li>Consistent indentation and semicolons; avoid magic numbers.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-clean">// Before – hard to read
+function f(a){let t=0;for(let i=0;i&lt;a.length;i++){t+=a[i]*1.21}return t}
+
+// After – clean
+const VAT_RATE = 0.21;   // Latvian VAT
+function totalWithVat(prices) {
+  const net = prices.reduce((sum, price) =&gt; sum + price, 0);
+  return net * (1 + VAT_RATE);
+}
+log(&quot;Old:&quot;, f([10, 20]).toFixed(2), &quot;| Clean:&quot;, totalWithVat([10, 20]).toFixed(2));</pre>
+      <div class="out" id="out-clean"></div>
+      <button class="run" data-run="clean" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="loops">
+      <span class="num">LESSON 9</span>
+      <h2>Loops and Arrays</h2>
+      <p>Arrays store ordered lists. Loops repeat code: <code>for</code>, <code>for...of</code> and <code>while</code>. Array methods like <code>map</code>, <code>filter</code> and <code>reduce</code> do the same work in a cleaner way – this is how analysts transform data.</p>
+      <h3>Key points</h3>
+      <ul><li><code>push</code>/<code>pop</code> add or remove at the end; <code>length</code> counts items.</li><li><code>map</code> changes every item, <code>filter</code> keeps some, <code>reduce</code> combines them.</li><li><code>for...of</code> loops over the values directly.</li><li>Break out of a loop with <code>break</code>; skip with <code>continue</code>.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-loops">const monthlyTickets = [120, 95, 143, 161, 88, 175];
+let busiest = 0;
+for (const value of monthlyTickets) {
+  if (value &gt; busiest) busiest = value;
+}
+const hours = monthlyTickets.map((v) =&gt; v * 0.75);   // 45 min per ticket
+const busyMonths = monthlyTickets.filter((v) =&gt; v &gt;= 120);
+const total = monthlyTickets.reduce((sum, v) =&gt; sum + v, 0);
+
+log(&quot;Busiest month:&quot;, busiest);
+log(&quot;Months ≥ 120:&quot;, busyMonths.length, busyMonths);
+log(&quot;Total:&quot;, total, &quot;| Average:&quot;, (total / monthlyTickets.length).toFixed(0));
+log(&quot;Hours in month 1:&quot;, hours[0].toFixed(2));</pre>
+      <div class="out" id="out-loops"></div>
+      <button class="run" data-run="loops" type="button">▶ Run</button>
+      
+    </section>
+    <section class="lesson" id="dom">
+      <span class="num">LESSON 10</span>
+      <h2>DOM Manipulation and Events</h2>
+      <p>The DOM is the page as a tree of objects that JavaScript can change. I select elements with <code>querySelector</code>, create them with <code>createElement</code>, change them with <code>textContent</code>, <code>classList</code> and <code>style</code>, and react to the user with <code>addEventListener</code>.</p>
+      <h3>Key points</h3>
+      <ul><li>Select: <code>querySelector</code> (first match) and <code>querySelectorAll</code> (all).</li><li>Create and add: <code>createElement</code> + <code>append</code>; remove with <code>remove()</code>.</li><li>Use <code>textContent</code> for text – it's safer than <code>innerHTML</code>.</li><li>Events: <code>click</code>, <code>mouseover</code>, <code>keydown</code>… the handler gets an event object.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-dom">const box = document.getElementById(&quot;dom-sandbox&quot;);
+box.textContent = &quot;&quot;;
+const title = document.createElement(&quot;h4&quot;);
+title.textContent = &quot;Created with JavaScript&quot;;
+const btn = document.createElement(&quot;button&quot;);
+btn.textContent = &quot;Clicked 0 times&quot;;
+let clicks = 0;
+btn.addEventListener(&quot;click&quot;, () =&gt; {
+  clicks++;
+  btn.textContent = `Clicked ${clicks} time${clicks === 1 ? &quot;&quot; : &quot;s&quot;}`;
+  box.style.background = clicks % 2 ? &quot;#fbf4e7&quot; : &quot;#bfe6fa&quot;;
+});
+box.append(title, btn);
+log(&quot;Look at the box below – click the button!&quot;);</pre>
+      <div class="out" id="out-dom"></div>
+      <button class="run" data-run="dom" type="button">▶ Run</button>
+      <div id="dom-sandbox" class="sandbox">The button will appear here.</div>
+    </section>
+    <section class="lesson" id="objects">
+      <span class="num">LESSON 11</span>
+      <h2>Object Basics</h2>
+      <p>Objects store related data as <b>key: value</b> pairs, and can hold functions (methods). Arrays of objects are like a table of records – the most common shape for real data.</p>
+      <h3>Key points</h3>
+      <ul><li>Read and write with dot notation (<code>student.name</code>) or brackets (<code>student["name"]</code>).</li><li>Objects are copied by <b>reference</b> – two variables can point to the same object.</li><li>Destructuring: <code>const { name, city } = student;</code></li><li><code>Object.keys()</code>, <code>Object.values()</code> and <code>Object.entries()</code> loop over an object.</li></ul>
+      <h3>Try it</h3>
+      <pre id="code-objects">const students = [
+  { name: &quot;Prince&quot;, city: &quot;Riga&quot;, score: 82 },
+  { name: &quot;Rahul&quot;, city: &quot;Tallinn&quot;, score: 77 },
+  { name: &quot;Anna&quot;, city: &quot;Riga&quot;, score: 91 },
+  { name: &quot;Juris&quot;, city: &quot;Riga&quot;, score: 68 },
+];
+const top = students.reduce((a, b) =&gt; (b.score &gt; a.score ? b : a));
+const { name, city } = top;
+log(`Top student: ${name} from ${city}`);
+const byCity = {};
+for (const s of students) byCity[s.city] = (byCity[s.city] || 0) + 1;
+log(&quot;Students per city:&quot;, byCity);
+log(&quot;Keys of one record:&quot;, Object.keys(students[0]).join(&quot;, &quot;));</pre>
+      <div class="out" id="out-objects"></div>
+      <button class="run" data-run="objects" type="button">▶ Run</button>
+      
+    </section>
+    <h2 id="projects" style="margin-top:2.4rem">Projects</h2>
+    <div class="projects">
+<a href="../rock-paper-scissors/console.html"><b>Rock Paper Scissors – console →</b>The first version: 5 rounds in the browser console with prompt() and a for loop.</a>
+<a href="../rock-paper-scissors/index.html"><b>Rock Paper Scissors – buttons →</b>“Revisiting Rock Paper Scissors”: buttons, first to 3, with a win-streak counter and a stats panel of my choices.</a>
+<a href="../etch-a-sketch/index.html"><b>Etch-a-Sketch – Mirror mode →</b>A grid of divs made by JavaScript, with ink, random-colour and heat modes, plus a mirror mode for symmetric pixel art.</a>
+<a href="../calculator/index.html"><b>Calculator – BIN / HEX →</b>add / subtract / multiply / divide + operate(), chaining, decimals, keyboard, a history tape and a binary / hex readout.</a>
+    </div>
+  </main>
+  <footer class="wrap">Prince Deepak · Web Technologies, ISMA University of Applied Sciences</footer>
+  <script>
+    document.querySelectorAll(".run").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.run;
+        const out = document.getElementById("out-" + key);
+        const lines = [];
+        const log = (...args) => lines.push(args.map((a) => (typeof a === "object" ? JSON.stringify(a) : String(a))).join(" "));
+        try { new Function("log", document.getElementById("code-" + key).textContent)(log); }
+        catch (err) { lines.push("Error: " + err.message); }
+        out.textContent = lines.join("\n");
+      });
+    });
+  </script>
+</body>
+</html>

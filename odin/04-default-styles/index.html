@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4: Default Styles – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .reset-demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.reset-demo .box{border:1px solid #dad2d5;border-radius:8px;padding:8px}.reset-demo .clean *{margin:0;padding:0;list-style:none}.reset-demo .clean h4{font-size:1rem}.reset-demo small{color:#6a515b}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 4 of 20</p>
+      <h1>Default Styles</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Every browser adds its own basic styles (the user-agent stylesheet): margins on body and headings, bullet points on lists, blue underlined links. These defaults are slightly different between browsers, so many developers start with a CSS reset or normalize file.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>You can see the browser defaults in DevTools under &#x27;user agent stylesheet&#x27;.</li>
+        <li>A reset removes almost all defaults; normalize keeps useful ones but makes them consistent.</li>
+        <li>A small personal reset is common: box-sizing: border-box, margin: 0, images max-width: 100%.</li>
+        <li>Always know which defaults you are removing – for example list bullets help readability.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="reset-demo">
+          <div class="box"><small>Browser defaults</small>
+            <h4>Top products</h4><ul><li>Mugs</li><li>Notebooks</li></ul>
+          </div>
+          <div class="box clean"><small>After a reset</small>
+            <h4>Top products</h4><ul><li>Mugs</li><li>Notebooks</li></ul>
+          </div>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;reset-demo&quot;&gt;
+  &lt;div class=&quot;box&quot;&gt;&lt;small&gt;Browser defaults&lt;/small&gt;
+    &lt;h4&gt;Top products&lt;/h4&gt;&lt;ul&gt;&lt;li&gt;Mugs&lt;/li&gt;&lt;li&gt;Notebooks&lt;/li&gt;&lt;/ul&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;box clean&quot;&gt;&lt;small&gt;After a reset&lt;/small&gt;
+    &lt;h4&gt;Top products&lt;/h4&gt;&lt;ul&gt;&lt;li&gt;Mugs&lt;/li&gt;&lt;li&gt;Notebooks&lt;/li&gt;&lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.reset-demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.reset-demo .box{border:1px solid #dad2d5;border-radius:8px;padding:8px}
+.reset-demo .clean *{margin:0;padding:0;list-style:none}
+.reset-demo .clean h4{font-size:1rem}
+.reset-demo small{color:#6a515b}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>What is a user-agent stylesheet?</summary><p>The built-in CSS that the browser applies before your own CSS.</p></details>
+      <details><summary>Reset or normalize – what is the difference?</summary><p>A reset removes the defaults; normalize keeps them but makes all browsers behave the same.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../03-tables/index.html">← Tables</a><a href="../05-css-units/index.html">CSS Units →</a></nav>
+  </main>
+</body>
+</html>

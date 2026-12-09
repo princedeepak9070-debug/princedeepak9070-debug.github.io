@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Every HTML element from the MDN reference, explained by Prince Deepak with a live example and its code.">
+  <title>HTML Element Browser – Prince Deepak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#detail">Skip to the element details</a>
+
+  <header class="top">
+    <div>
+      <p class="kicker">Web Technologies · Task for 07.10.2026 · Part 1</p>
+      <h1><span class="prompt">&gt;_</span> HTML Element Browser</h1>
+      <p class="lead">All <strong id="total">0</strong> elements from the <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements" target="_blank" rel="noopener">MDN HTML element reference</a>. Pick a tag on the left to see what it does, a live example and the code. Built by Prince Deepak.</p>
+    </div>
+    <dl class="stats" aria-label="Summary">
+      <div><dt>elements</dt><dd id="s-total">0</dd></div>
+      <div><dt>categories</dt><dd id="s-groups">0</dd></div>
+      <div><dt>live demos</dt><dd id="s-live">0</dd></div>
+      <div><dt>obsolete</dt><dd id="s-old">0</dd></div>
+    </dl>
+  </header>
+
+  <div class="app">
+    <!-- Left: searchable list of tags, grouped by category -->
+    <aside class="side" aria-label="Element list">
+      <div class="side-tools">
+        <label class="search"><span class="sr">Search elements</span>
+          <input id="q" type="search" placeholder="Filter tags… (press / )" autocomplete="off">
+        </label>
+        <div class="row">
+          <label class="check"><input id="hide-old" type="checkbox"> Hide obsolete</label>
+          <button id="random" type="button" title="Show a random element">🎲 Random</button>
+        </div>
+        <p id="count" class="count" aria-live="polite"></p>
+      </div>
+      <nav id="tree" class="tree"></nav>
+    </aside>
+
+    <!-- Right: details of the selected element -->
+    <main id="detail" class="detail" tabindex="-1" aria-live="polite"></main>
+  </div>
+
+  <footer class="foot">
+    <p>Prince Deepak · ISMA University of Applied Sciences · Explanations are my own; the element list follows MDN Web Docs. Tip: use <kbd>↑</kbd> <kbd>↓</kbd> to move through the list.</p>
+  </footer>
+
+  <script src="elements.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

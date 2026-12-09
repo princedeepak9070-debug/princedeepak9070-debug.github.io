@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 7: More CSS Properties – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .kpi{display:inline-block;min-width:170px;margin:6px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#db1866,#91650e);color:#fff;box-shadow:0 8px 18px rgba(189, 45, 102,.35)}.kpi b{display:block;font-size:1.6rem}.kpi.alt{background:#fff;color:#220d18;border:2px solid #ede5e8;box-shadow:none}.scrollbox{max-width:300px;height:70px;overflow:auto;border:1px solid #dad2d5;padding:6px;border-radius:8px;margin-top:8px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 7 of 20</p>
+      <h1>More CSS Properties</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>A set of useful properties that appear in almost every project: background (colours, images, gradients), borders and border-radius, box-shadow, overflow and opacity.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>background is a shorthand for colour, image, position, size and repeat.</li>
+        <li>border-radius rounds corners; 50% on a square makes a circle.</li>
+        <li>box-shadow: x y blur spread colour – adds depth.</li>
+        <li>overflow decides what happens when content is bigger than its box: visible, hidden, scroll or auto.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="kpi"><b>1,284</b>tickets closed</div>
+        <div class="kpi alt"><b>99.9%</b>server uptime</div>
+        <div class="scrollbox">overflow: auto adds a scroll bar only when needed. Row 1 · Row 2 · Row 3 · Row 4 · Row 5 · Row 6 · Row 7 · Row 8 · Row 9 · Row 10</div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;kpi&quot;&gt;&lt;b&gt;1,284&lt;/b&gt;tickets closed&lt;/div&gt;
+&lt;div class=&quot;kpi alt&quot;&gt;&lt;b&gt;99.9%&lt;/b&gt;server uptime&lt;/div&gt;
+&lt;div class=&quot;scrollbox&quot;&gt;overflow: auto adds a scroll bar only when needed. Row 1 · Row 2 · Row 3 · Row 4 · Row 5 · Row 6 · Row 7 · Row 8 · Row 9 · Row 10&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.kpi{display:inline-block;min-width:170px;margin:6px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#db1866,#91650e);color:#fff;box-shadow:0 8px 18px rgba(189, 45, 102,.35)}
+.kpi b{display:block;font-size:1.6rem}
+.kpi.alt{background:#fff;color:#220d18;border:2px solid #ede5e8;box-shadow:none}
+.scrollbox{max-width:300px;height:70px;overflow:auto;border:1px solid #dad2d5;padding:6px;border-radius:8px;margin-top:8px}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>How do you make a perfect circle?</summary><p>Give an element equal width and height and border-radius: 50%.</p></details>
+      <details><summary>What does overflow: auto do?</summary><p>It shows scroll bars only if the content does not fit.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../06-more-text-styles/index.html">← More Text Styles</a><a href="../08-advanced-selectors/index.html">Advanced Selectors →</a></nav>
+  </main>
+</body>
+</html>

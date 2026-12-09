@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 20: Using Flexbox and Grid – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .page20{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.page20 .card{border:1px solid #dad2d5;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}.page20 .row{display:flex;justify-content:space-between;align-items:center}.page20 .tag{font-size:.75rem;background:#fbf5e9;color:#634406;padding:2px 6px;border-radius:99px}.page20 button{margin-top:auto;padding:6px;border:0;border-radius:6px;background:#db1866;color:#fff}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 20 of 20</p>
+      <h1>Using Flexbox and Grid</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Flexbox and Grid work best together: Grid for the big page structure and card layouts, Flexbox for lining up things inside a component, like a header bar or the buttons on a card.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Content-first → Flexbox (items decide their size). Layout-first → Grid (the container decides).</li>
+        <li>A common pattern: Grid for the page, Flexbox inside the header and cards.</li>
+        <li>Both use gap, so spacing stays consistent.</li>
+        <li>There is no wrong choice if the result is simple and responsive.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="page20">
+          <div class="card"><div class="row"><b>Backups</b><span class="tag">weekly</span></div><p>Grid places the cards…</p><button>Open</button></div>
+          <div class="card"><div class="row"><b>Traffic</b><span class="tag">daily</span></div><p>…Flexbox lines up the inside.</p><button>Open</button></div>
+          <div class="card"><div class="row"><b>Churn</b><span class="tag">monthly</span></div><p>Buttons stay at the bottom with margin-top: auto.</p><button>Open</button></div>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;page20&quot;&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;b&gt;Backups&lt;/b&gt;&lt;span class=&quot;tag&quot;&gt;weekly&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Grid places the cards…&lt;/p&gt;&lt;button&gt;Open&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;b&gt;Traffic&lt;/b&gt;&lt;span class=&quot;tag&quot;&gt;daily&lt;/span&gt;&lt;/div&gt;&lt;p&gt;…Flexbox lines up the inside.&lt;/p&gt;&lt;button&gt;Open&lt;/button&gt;&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;&lt;div class=&quot;row&quot;&gt;&lt;b&gt;Churn&lt;/b&gt;&lt;span class=&quot;tag&quot;&gt;monthly&lt;/span&gt;&lt;/div&gt;&lt;p&gt;Buttons stay at the bottom with margin-top: auto.&lt;/p&gt;&lt;button&gt;Open&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.page20{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.page20 .card{border:1px solid #dad2d5;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.page20 .row{display:flex;justify-content:space-between;align-items:center}
+.page20 .tag{font-size:.75rem;background:#fbf5e9;color:#634406;padding:2px 6px;border-radius:99px}
+.page20 button{margin-top:auto;padding:6px;border:0;border-radius:6px;background:#db1866;color:#fff}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Give one job for Grid and one for Flexbox on the same page.</summary><p>Grid for the card layout; Flexbox for the title and tag inside each card.</p></details>
+      <details><summary>How do you push a button to the bottom of a flex column?</summary><p>Give it margin-top: auto.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../19-advanced-grid-properties/index.html">← Advanced Grid Properties</a><a href="../projects/sign-up-form/index.html">Projects →</a></nav>
+  </main>
+</body>
+</html>

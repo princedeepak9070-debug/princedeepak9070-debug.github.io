@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- HEAD: page settings, title and styles -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Deepak – About Me, Education and the Kerala Sadya</title>
+  <style>
+    body { font-family: "Trebuchet MS", "Segoe UI", sans-serif; max-width: 940px; margin: 0 auto; padding: 0 18px 48px; line-height: 1.65; color: #2a1020; background: #fbf7f4; }
+    .top { text-align: center; padding: 34px 20px 22px; border-bottom: 6px double #c2185b; }
+    .top h1 { margin: 0; font-family: Georgia, serif; font-size: 2.4rem; letter-spacing: 1px; }
+    .top p { margin: 6px 0 0; color: #7a5a66; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 2px; }
+    h2 { font-family: Georgia, serif; color: #c2185b; margin-top: 2rem; }
+    h2::before { content: "◆ "; color: #e0a100; }
+    h3 { color: #8c1042; margin-bottom: 4px; }
+    li { margin: 3px 0; }
+    .card { background: #fff; border-top: 4px solid #c2185b; padding: 6px 22px 14px; margin-top: 16px; box-shadow: 0 3px 10px rgba(42, 16, 32, 0.06); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 640px) { .two { grid-template-columns: 1fr; } }
+    hr { border: none; height: 10px; background: repeating-linear-gradient(90deg, #c2185b 0 18px, transparent 18px 26px); margin: 2.5rem 0; }
+
+    /* Coloured box for the interesting topic: banana-leaf green */
+    .topic { background: #14532d; color: #f0fdf4; padding: 8px 26px 24px; border-radius: 4px; border-top: 10px solid #e0a100; }
+    .topic h2 { color: #fde68a; }
+    .topic h2::before { color: #fb7185; }
+    .topic h3 { color: #fde68a; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; margin: 16px 0; }
+    .gallery figure { margin: 0; background: #0f3d21; border-radius: 4px; overflow: hidden; border: 1px solid #2f7a4a; }
+    .gallery img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .gallery figcaption { padding: 8px 12px; font-size: 0.85rem; color: #d9f2e1; }
+    .gallery figcaption b { color: #fde68a; }
+    .topic table { border-collapse: collapse; width: 100%; margin: 12px 0; background: #0f3d21; }
+    .topic th, .topic td { border: 1px solid #2f7a4a; padding: 7px 10px; text-align: left; }
+    .topic th { background: #e0a100; color: #2a1020; }
+    .topic tr:nth-child(even) td { background: #165c31; }
+    .topic a { color: #fde68a; font-weight: 600; }
+    .credit { font-size: 0.78rem; color: #a7d7b6; }
+  </style>
+</head>
+
+<!-- BODY: everything shown on the page -->
+<body>
+
+  <!-- 1. Main heading -->
+  <div class="top">
+    <h1>Prince Deepak</h1>
+    <p>Web Technologies · Task for 30.09.2026 · ISMA University of Applied Sciences</p>
+  </div>
+
+  <!-- 2. About me -->
+  <h2>About me</h2>
+  <div class="card">
+    <p>My name is <strong>Prince Deepak</strong>. I am from <strong>Kerala, India</strong>, and I study <strong>Computer Systems</strong> at ISMA in <strong>Riga, Latvia</strong>. I want to become a <em>software developer</em>.</p>
+    <p>Before my studies I worked in restaurants – first as a manager in Thodupuzha and then as a senior chef in Riga. Cooking and coding have a lot in common: you follow a recipe step by step, and one small mistake changes the result.</p>
+
+    <h3>A few things about me</h3>
+    <ul type="square">
+      <li>Languages I speak:
+        <ul type="circle">
+          <li>Malayalam – my first language</li>
+          <li>English – IELTS band 6.5, used every day in Riga</li>
+        </ul>
+      </li>
+      <li>Skills I am working on:
+        <ul type="circle">
+          <li>Technical: C programming, Python for machine learning, web development, security basics</li>
+          <li>Personal: teamwork, leadership, time management, communication</li>
+        </ul>
+      </li>
+      <li>Hobbies: drums, piano, travelling and trying new recipes.</li>
+    </ul>
+  </div>
+
+  <!-- 3. Education -->
+  <h2>Education</h2>
+  <div class="two">
+
+    <!-- 3A. Before university: unordered list with a nested list -->
+    <div class="card">
+      <h3>Before ISMA</h3>
+      <ul type="disc">
+        <li>St. Augustine's Higher Secondary School, Karinkunnam (2021 – 2022)
+          <ul type="circle">
+            <li>Higher secondary education in Kerala</li>
+            <li>Learned to manage deadlines between school and work</li>
+          </ul>
+        </li>
+        <li>Moving to Latvia in 2023
+          <ul type="circle">
+            <li>Worked as a chef while settling in</li>
+            <li>Started Computer Systems at ISMA</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 3B. University: ordered list with nested ordered lists -->
+    <div class="card">
+      <h3>ISMA University of Applied Sciences (2023 – now)</h3>
+      <ol type="I">
+        <li>Computer Systems
+          <ol type="a">
+            <li>Programming in C</li>
+            <li>Machine learning with Python</li>
+            <li>Cyber security</li>
+          </ol>
+        </li>
+        <li>Mini projects I presented
+          <ol type="a">
+            <li>Machine Learning with Python</li>
+            <li>Diploma in C programming</li>
+            <li>CompTIA Security+</li>
+          </ol>
+        </li>
+        <li>This semester
+          <ol type="a">
+            <li>Web Technologies (this course!)</li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- 3C. A description list for my experience -->
+  <div class="card">
+    <h3>Work experience</h3>
+    <dl>
+      <dt><strong>Restaurant manager</strong> – Thodupuzha, India</dt>
+      <dd>Running the floor, the team and the daily orders</dd>
+      <dt><strong>Senior chef</strong> – Riga, Latvia</dt>
+      <dd>One year cooking kebab dishes in a busy kitchen</dd>
+    </dl>
+  </div>
+
+  <!-- 4. Separator line -->
+  <hr>
+
+  <!-- 5. Interesting topic: the Kerala Sadya (coloured box) -->
+  <section class="topic">
+    <h2>Interesting topic: the Kerala Sadya</h2>
+    <p>As a chef, my favourite meal in the world comes from home. A <strong>Sadya</strong> (സദ്യ, "banquet") is the traditional vegetarian feast of Kerala, served on a <strong>banana leaf</strong> for festivals like <strong>Onam</strong> and for weddings. A full Sadya can have <strong>more than 20 dishes</strong>, and every one of them has its own fixed place on the leaf.</p>
+
+    <!-- Five pictures from Wikimedia Commons -->
+    <div class="gallery">
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Kerala_Onam_Sadya.jpg/960px-Kerala_Onam_Sadya.jpg" alt="An Onam Sadya on a banana leaf with rice, curries, banana and pappadam">
+        <figcaption><b>1.</b> An Onam Sadya: rice in the middle, side dishes on top</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Kerala_Sadya_Feast.jpg/960px-Kerala_Sadya_Feast.jpg" alt="A long banana leaf full of colourful dishes around white rice with yellow parippu">
+        <figcaption><b>2.</b> Parippu (yellow dal) is the first curry on the rice</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Sadya_Vibhavangal_Ready_to_Serve_133918.jpg/960px-Sadya_Vibhavangal_Ready_to_Serve_133918.jpg" alt="Many pots and bowls of curries ready to be served on a table">
+        <figcaption><b>3.</b> The dishes ready to serve – a kitchen's big day</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Simple_Kerala_sadya.jpg/960px-Simple_Kerala_sadya.jpg" alt="A simpler Sadya on a banana leaf with pink beetroot pachadi and pappadam">
+        <figcaption><b>4.</b> A smaller Sadya with pink beetroot pachadi</figcaption>
+      </figure>
+      <figure>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Traditional_Sadya_from_Kerala.jpg/960px-Traditional_Sadya_from_Kerala.jpg" alt="A traditional Sadya with rice, pickles and side dishes and a basket in the background">
+        <figcaption><b>5.</b> Pickles and side dishes along the top of the leaf</figcaption>
+      </figure>
+    </div>
+    <p class="credit">Photos from Wikimedia Commons: 1 – Gnoeee (CC BY-SA 4.0); 2 – athulvis (CC BY-SA 4.0); 3 – Rameshng (CC BY-SA 3.0); 4 – Dr. Chinchu C. (CC BY 4.0); 5 – Ganesh Mohan T (CC BY-SA 4.0).</p>
+
+    <h3>The Sadya in numbers</h3>
+    <table>
+      <tr><th>Fact</th><th>Value</th></tr>
+      <tr><td>Number of dishes in a full Sadya</td><td>usually 20 – 28</td></tr>
+      <tr><td>How it is served</td><td>on a banana leaf, eaten with the right hand</td></tr>
+      <tr><td>Main festival</td><td>Onam (August – September)</td></tr>
+      <tr><td>Served first</td><td>rice, then parippu (dal) with ghee</td></tr>
+      <tr><td>Served last</td><td>payasam – a sweet milk or jaggery dessert</td></tr>
+      <tr><td>Fixed rule</td><td>the leaf's tip points to the guest's left</td></tr>
+    </table>
+
+    <h3>Why I find it interesting</h3>
+    <ol type="1">
+      <li>It is a perfect example of planning: dozens of dishes must be ready at the same moment, just like the parts of a program.</li>
+      <li>Every dish has its exact place on the leaf – a "layout" that everyone in Kerala knows, like a grid in CSS.</li>
+      <li>It is completely vegetarian and balances six tastes – sweet, sour, salty, bitter, spicy and astringent.</li>
+    </ol>
+    <p>Read more: <a href="https://en.wikipedia.org/wiki/Sadya" target="_blank" rel="noopener">Sadya on Wikipedia</a></p>
+  </section>
+
+</body>
+</html>

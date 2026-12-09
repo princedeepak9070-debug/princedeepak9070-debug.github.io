@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 3: Tables – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .t3{border-collapse:collapse;width:100%;max-width:460px;font-size:.92rem}.t3 caption{font-weight:700;text-align:left;padding:4px 0}.t3 th,.t3 td{border:1px solid #dad2d5;padding:6px 10px}.t3 thead{background:#db1866;color:#fff}.t3 tbody tr:nth-child(even){background:#f7f3f4}.t3 tfoot{font-weight:700;background:#fbf5e9}.t3 td.n{text-align:right}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 3 of 20</p>
+      <h1>Tables</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Tables are for tabular data – information that has rows and columns, like a server status report. They should not be used for page layout. A good table has a caption, header cells and grouped sections.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>table holds everything; tr is a row; th is a header cell; td is a data cell.</li>
+        <li>thead, tbody and tfoot group the header, body and totals rows.</li>
+        <li>colspan and rowspan let one cell cover several columns or rows.</li>
+        <li>scope=&quot;col&quot; / scope=&quot;row&quot; on th helps screen readers.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <table class="t3">
+          <caption>Helpdesk tickets, first week of October</caption>
+          <thead>
+            <tr><th scope="col">Category</th><th scope="col">Tickets</th><th scope="col">Avg. time (h)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Password reset</td><td class="n">142</td><td class="n">0.25</td></tr>
+            <tr><td>Wi-Fi problem</td><td class="n">58</td><td class="n">1.50</td></tr>
+            <tr><td>New laptop setup</td><td class="n">37</td><td class="n">3.00</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>Total</td><td class="n">237</td><td class="n">0.97</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <pre class="code"><code>&lt;table class=&quot;t3&quot;&gt;
+  &lt;caption&gt;Helpdesk tickets, first week of October&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;Category&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Tickets&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;Avg. time (h)&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Password reset&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;142&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;0.25&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Wi-Fi problem&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;58&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;1.50&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;New laptop setup&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;37&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;3.00&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td&gt;Total&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;237&lt;/td&gt;&lt;td class=&quot;n&quot;&gt;0.97&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.t3{border-collapse:collapse;width:100%;max-width:460px;font-size:.92rem}
+.t3 caption{font-weight:700;text-align:left;padding:4px 0}
+.t3 th,.t3 td{border:1px solid #dad2d5;padding:6px 10px}
+.t3 thead{background:#db1866;color:#fff}
+.t3 tbody tr:nth-child(even){background:#f7f3f4}
+.t3 tfoot{font-weight:700;background:#fbf5e9}
+.t3 td.n{text-align:right}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Why not use tables for page layout?</summary><p>They are meant for data; layout tables confuse screen readers and are hard to make responsive. Use Flexbox or Grid.</p></details>
+      <details><summary>What does colspan=&quot;2&quot; do?</summary><p>It makes one cell as wide as two columns.</p></details>
+      <details><summary>Which element gives a table a title?</summary><p>caption, placed right after the opening table tag.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../02-svg/index.html">← SVG</a><a href="../04-default-styles/index.html">Default Styles →</a></nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 8: Advanced Selectors – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .sel li{padding:4px 8px}.sel li:nth-child(odd){background:#f7f3f4}.sel li:first-child{font-weight:700}.sel li[data-status="late"]{color:#b91c1c}.sel li[data-status="late"]::after{content:" ⚠ late"}.sel li:hover{background:#f6ecef}.sel ul{list-style:none;padding:0;max-width:320px}.sel ::marker{color:#db1866}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 8 of 20</p>
+      <h1>Advanced Selectors</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Advanced selectors let you target elements by their relationships, state or attributes without adding extra classes: child and sibling combinators, pseudo-classes, pseudo-elements and attribute selectors.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Combinators: A &gt; B (direct child), A + B (next sibling), A ~ B (all following siblings).</li>
+        <li>Pseudo-classes describe a state or position: :hover, :focus, :first-child, :nth-child(odd).</li>
+        <li>Pseudo-elements style part of an element: ::before, ::after, ::first-letter, ::marker.</li>
+        <li>Attribute selectors: [href^=&quot;https&quot;], [type=&quot;email&quot;], [data-status=&quot;late&quot;].</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="sel">
+          <ul>
+            <li>Backups this week</li>
+            <li data-status="ok">#1021 – Riga</li>
+            <li data-status="late">#1022 – Kochi</li>
+            <li data-status="ok">#1023 – Tallinn</li>
+            <li data-status="late">#1024 – Vilnius</li>
+          </ul>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;sel&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Backups this week&lt;/li&gt;
+    &lt;li data-status=&quot;ok&quot;&gt;#1021 – Riga&lt;/li&gt;
+    &lt;li data-status=&quot;late&quot;&gt;#1022 – Kochi&lt;/li&gt;
+    &lt;li data-status=&quot;ok&quot;&gt;#1023 – Tallinn&lt;/li&gt;
+    &lt;li data-status=&quot;late&quot;&gt;#1024 – Vilnius&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.sel li{padding:4px 8px}
+.sel li:nth-child(odd){background:#f7f3f4}
+.sel li:first-child{font-weight:700}
+.sel li[data-status=&quot;late&quot;]{color:#b91c1c}
+.sel li[data-status=&quot;late&quot;]::after{content:&quot; ⚠ late&quot;}
+.sel li:hover{background:#f6ecef}
+.sel ul{list-style:none;padding:0;max-width:320px}
+.sel ::marker{color:#db1866}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>What is the difference between .a .b and .a &gt; .b?</summary><p>.a .b matches .b anywhere inside .a; .a &gt; .b only matches direct children.</p></details>
+      <details><summary>What do ::before and ::after need to show anything?</summary><p>A content property, even if it is an empty string.</p></details>
+      <details><summary>How do you select every second row?</summary><p>With :nth-child(even) or :nth-child(2n).</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../07-more-css-properties/index.html">← More CSS Properties</a><a href="../09-positioning/index.html">Positioning →</a></nav>
+  </main>
+</body>
+</html>

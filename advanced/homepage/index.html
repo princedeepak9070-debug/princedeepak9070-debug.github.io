@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prince Deepak – Homepage</title>
+  <meta name="description" content="Homepage of Prince Deepak – Computer Systems student in Riga and aspiring software developer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="kicker">Riga · Computer Systems · Software</p>
+        <h1>Hi, I'm <span>Prince</span>.<br>I build things step by step.</h1>
+        <p class="lead">I'm a Computer Systems student at ISMA University of Applied Sciences, working towards my first job as a software developer. I build small web apps to practise, and I like clean, careful work – something I learned in professional kitchens.</p>
+        <div class="hero-links">
+          <a class="btn" href="#work">See my work</a>
+          <a class="btn ghost" href="#contact">Contact me</a>
+        </div>
+      </div>
+      <figure class="portrait" aria-label="Profile card">
+        <svg viewBox="0 0 200 200" role="img" aria-label="Avatar with the initials PD">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c18100"/><stop offset="1" stop-color="#277ba5"/></linearGradient></defs>
+          <circle cx="100" cy="100" r="96" fill="url(#g)"/>
+          <text x="100" y="122" text-anchor="middle" font-family="Sora, Segoe UI, sans-serif" font-size="68" font-weight="800" fill="#301322">PD</text>
+        </svg>
+        <figcaption>
+          <b>Prince Deepak</b>
+          <span>Aspiring software developer</span>
+          <svg class="spark" viewBox="0 0 120 30" aria-hidden="true"><polyline points="0,16 30,16 38,16 44,4 50,26 56,10 62,16 120,16" /></svg>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="about wrap" aria-labelledby="about-h">
+      <h2 id="about-h">About me</h2>
+      <div class="about-grid">
+        <p>I'm from Kerala, India, and came to Riga to study Computer Systems at ISMA. Before that I worked as a restaurant manager and a chef, which taught me timing, teamwork and attention to detail. I've done mini projects on Machine Learning with Python, C programming and CompTIA Security+. Now I'm learning the web side – HTML, CSS and JavaScript – so I can build tools that other people can use in a browser.</p>
+        <ul class="facts">
+          <li><b>2023</b><span>started at ISMA</span></li>
+          <li><b>4</b><span>Odin courses</span></li>
+          <li><b>10+</b><span>practice projects</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <h2 id="work-h">My work</h2>
+        <p class="sub">Projects from The Odin Project, built with HTML, CSS and JavaScript.</p>
+        <ul class="cards">
+          <li class="card">
+            <img src="img/library.jpg" alt="Screenshot of the Tech Shelf library app with book cards and reading stats" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Library – Tech Shelf</h3>
+              <p>IT books I want to read, built with an object constructor – with search, filters and stats.</p>
+              <p class="links"><a href="../../js/odin-library/index.html">Live demo<span class="sr"> of the Library</span></a><a href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/js/odin-library">Code<span class="sr"> of the Library</span></a></p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/tic-tac-toe.jpg" alt="Screenshot of the Tic Tac Toe game against the computer" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Tic Tac Toe</h3>
+              <p>Factory functions and modules – play a friend or a computer that blocks your wins.</p>
+              <p class="links"><a href="../../js/odin-tic-tac-toe/index.html">Live demo<span class="sr"> of Tic Tac Toe</span></a><a href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/js/odin-tic-tac-toe">Code<span class="sr"> of Tic Tac Toe</span></a></p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/calculator.jpg" alt="Screenshot of the calculator with a binary and hex readout" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Calculator</h3>
+              <p>Keyboard support, a history tape and a binary / hex readout for IT people.</p>
+              <p class="links"><a href="../../basics/calculator/index.html">Live demo<span class="sr"> of the Calculator</span></a><a href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/basics/calculator">Code<span class="sr"> of the Calculator</span></a></p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/etch-a-sketch.jpg" alt="Screenshot of Etch-a-Sketch with a symmetric drawing" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Etch-a-Sketch</h3>
+              <p>A JavaScript-made grid with heat, random colours and a mirror mode.</p>
+              <p class="links"><a href="../../basics/etch-a-sketch/index.html">Live demo<span class="sr"> of Etch-a-Sketch</span></a><a href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/basics/etch-a-sketch">Code<span class="sr"> of Etch-a-Sketch</span></a></p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/rock-paper-scissors.jpg" alt="Screenshot of Rock Paper Scissors with score and choice stats" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Rock Paper Scissors</h3>
+              <p>Console version first, then buttons, first to three, streaks and stats.</p>
+              <p class="links"><a href="../../basics/rock-paper-scissors/index.html">Live demo<span class="sr"> of Rock Paper Scissors</span></a><a href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/basics/rock-paper-scissors">Code<span class="sr"> of Rock Paper Scissors</span></a></p>
+            </div>
+          </li>
+          <li class="card">
+            <img src="img/admin-dashboard.jpg" alt="Screenshot of the admin dashboard built with CSS Grid" width="800" height="500" loading="lazy">
+            <div class="card-body">
+              <h3>Admin Dashboard</h3>
+              <p>OpsDesk – an IT admin dashboard laid out completely with CSS Grid.</p>
+              <p class="links"><a href="../../odin/projects/admin-dashboard/index.html">Live demo<span class="sr"> of the Admin Dashboard</span></a><a href="https://github.com/princedeepak9070-debug/princedeepak9070-debug.github.io/tree/main/odin/projects/admin-dashboard">Code<span class="sr"> of the Admin Dashboard</span></a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Contact me</h2>
+        <p>Looking for a junior developer role or internship. I'm happy to talk about code, music (I play drums and piano) or food.</p>
+      </div>
+      <address>
+        <p><span>Location</span>Riga, Latvia</p>
+        <p><span>Email</span><a href="mailto:princedeepak9070@gmail.com">princedeepak9070@gmail.com</a></p>
+        <p><span>GitHub</span><a href="https://github.com/princedeepak9070-debug">princedeepak9070-debug</a></p>
+      </address>
+    </div>
+    <p class="wrap small">The Odin Project – Responsive Design project “Homepage” · Prince Deepak, 2026</p>
+  </footer>
+</body>
+</html>

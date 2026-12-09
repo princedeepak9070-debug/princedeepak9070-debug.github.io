@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 18: Positioning Grid Elements – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .g18{display:grid;grid-template-columns:120px 1fr 1fr;grid-template-rows:auto 80px 50px;grid-template-areas:"head head head" "side main main" "side foot foot";gap:8px;max-width:460px}.g18>*{border-radius:8px;padding:8px;color:#fff;font-size:.85rem}.g18 .h{grid-area:head;background:#220d18}.g18 .s{grid-area:side;background:#db1866}.g18 .m{grid-area:main;background:#91650e}.g18 .f{grid-area:foot;background:#ab7200}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 18 of 20</p>
+      <h1>Positioning Grid Elements</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Grid items can be placed exactly using line numbers or named areas. grid-column and grid-row choose start and end lines; span stretches an item across several tracks; grid-template-areas draws the layout with names.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Grid lines are numbered from 1; -1 is the last line.</li>
+        <li>grid-column: 1 / 3 means from line 1 to line 3 (two columns).</li>
+        <li>grid-column: span 2 stretches an item over two columns.</li>
+        <li>grid-template-areas lets you name areas like &quot;header header&quot; &quot;sidebar main&quot;.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="g18">
+          <div class="h">header</div>
+          <div class="s">sidebar</div>
+          <div class="m">main chart</div>
+          <div class="f">footer</div>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;g18&quot;&gt;
+  &lt;div class=&quot;h&quot;&gt;header&lt;/div&gt;
+  &lt;div class=&quot;s&quot;&gt;sidebar&lt;/div&gt;
+  &lt;div class=&quot;m&quot;&gt;main chart&lt;/div&gt;
+  &lt;div class=&quot;f&quot;&gt;footer&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.g18{display:grid;grid-template-columns:120px 1fr 1fr;grid-template-rows:auto 80px 50px;grid-template-areas:&quot;head head head&quot; &quot;side main main&quot; &quot;side foot foot&quot;;gap:8px;max-width:460px}
+.g18&gt;*{border-radius:8px;padding:8px;color:#fff;font-size:.85rem}
+.g18 .h{grid-area:head;background:#220d18}
+.g18 .s{grid-area:side;background:#db1866}
+.g18 .m{grid-area:main;background:#91650e}
+.g18 .f{grid-area:foot;background:#ab7200}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>What does grid-column: 1 / -1 do?</summary><p>The item stretches across all columns, from the first to the last line.</p></details>
+      <details><summary>Why are named areas helpful?</summary><p>The layout is easy to read in the CSS and easy to change for mobile.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../17-creating-a-grid/index.html">← Creating a Grid</a><a href="../19-advanced-grid-properties/index.html">Advanced Grid Properties →</a></nav>
+  </main>
+</body>
+</html>

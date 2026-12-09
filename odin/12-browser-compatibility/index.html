@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 12: Browser Compatibility – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .compat{padding:12px;border-radius:10px;background:#fee2e2;color:#991b1b;max-width:360px}@supports (display:grid){.compat{background:#dcfce7;color:#166534}.compat::before{content:"✓ "}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 12 of 20</p>
+      <h1>Browser Compatibility</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Not every browser supports every new CSS or HTML feature at the same time. Before using something new, check support on caniuse.com or MDN, and provide a fallback or use @supports so the page still works in older browsers.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Modern browsers update automatically, so support is much better than in the past.</li>
+        <li>caniuse.com shows which browser versions support a feature.</li>
+        <li>@supports (display: grid) { … } applies CSS only if the feature works.</li>
+        <li>Test in at least Chrome, Firefox and Safari (including Safari on iPhone).</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <p class="compat">If this box is green, your browser supports CSS Grid (checked with @supports).</p>
+      </div>
+      <pre class="code"><code>&lt;p class=&quot;compat&quot;&gt;If this box is green, your browser supports CSS Grid (checked with @supports).&lt;/p&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.compat{padding:12px;border-radius:10px;background:#fee2e2;color:#991b1b;max-width:360px}
+@supports (display:grid){.compat{background:#dcfce7;color:#166534}
+.compat::before{content:&quot;✓ &quot;}
+}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>Where can you check browser support?</summary><p>caniuse.com and the compatibility table at the bottom of MDN pages.</p></details>
+      <details><summary>What is a fallback?</summary><p>A simpler style or feature that works when the new one is not supported.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../11-custom-properties/index.html">← Custom Properties</a><a href="../13-frameworks-and-preprocessors/index.html">Frameworks and Preprocessors →</a></nav>
+  </main>
+</body>
+</html>

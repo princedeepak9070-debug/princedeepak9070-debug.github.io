@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 11: Custom Properties – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .theme{--bg:#ffffff;--ink:#220d18;--brand:#db1866;background:var(--bg);color:var(--ink);border:1px solid #dad2d5;border-radius:12px;padding:14px;max-width:320px;margin:6px 0}.theme b{color:var(--brand)}.theme.dark{--bg:#220d18;--ink:#ede5e8;--brand:#e3bb6c}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 11 of 20</p>
+      <h1>Custom Properties</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Custom properties (CSS variables) store values you reuse, such as brand colours or spacing. They are written --name: value and used with var(--name). They can be changed in one place, overridden inside a component, or switched for a dark theme.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>Declare global variables on :root.</li>
+        <li>Use them with var(--name, fallback).</li>
+        <li>They cascade and inherit, so a component can override them locally.</li>
+        <li>A dark theme can be just a different set of variable values.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="theme"><b>Light theme</b><br>Same CSS rules, different variable values.</div>
+        <div class="theme dark"><b>Dark theme</b><br>Only the three variables changed.</div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;theme&quot;&gt;&lt;b&gt;Light theme&lt;/b&gt;&lt;br&gt;Same CSS rules, different variable values.&lt;/div&gt;
+&lt;div class=&quot;theme dark&quot;&gt;&lt;b&gt;Dark theme&lt;/b&gt;&lt;br&gt;Only the three variables changed.&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.theme{--bg:#ffffff;--ink:#220d18;--brand:#db1866;background:var(--bg);color:var(--ink);border:1px solid #dad2d5;border-radius:12px;padding:14px;max-width:320px;margin:6px 0}
+.theme b{color:var(--brand)}
+.theme.dark{--bg:#220d18;--ink:#ede5e8;--brand:#e3bb6c}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>How do you use a variable called --gap?</summary><p>With var(--gap), for example margin: var(--gap);</p></details>
+      <details><summary>Why are custom properties good for themes?</summary><p>You change a few variable values instead of rewriting every rule.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../10-css-functions/index.html">← CSS Functions</a><a href="../12-browser-compatibility/index.html">Browser Compatibility →</a></nav>
+  </main>
+</body>
+</html>

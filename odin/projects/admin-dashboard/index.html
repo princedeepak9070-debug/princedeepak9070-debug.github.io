@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpsDesk – IT Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Reusable icons (simple SVG symbols) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><path d="M3 4h18v16H3zm2 2v3h14V6zm0 5v3h6v-3zm8 0v3h6v-3zm-8 5v2h6v-2zm8 0v2h6v-2z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm-7 9a7 7 0 0 1 14 0zm15-9a3 3 0 1 0 0-6v6zm1 2a6 6 0 0 1 4 7h-3a8 8 0 0 0-1-7z"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm9 5v-2l-2.2-.6-.6-1.5 1.1-2-1.4-1.4-2 1.1-1.5-.6L13.8 3h-2l-.6 2.2-1.5.6-2-1.1-1.4 1.4 1.1 2-.6 1.5L3 11v2l2.2.6.6 1.5-1.1 2 1.4 1.4 2-1.1 1.5.6.6 2.2h2l.6-2.2 1.5-.6 2 1.1 1.4-1.4-1.1-2 .6-1.5z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2zm2-7.5c-.9 1.2-2 1.4-2 3h-2c0-2.5 2-3 2.5-4a1.5 1.5 0 1 0-2.9-.5H8.6A3.5 3.5 0 1 1 15 10.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5 5-1.4 1.4-5-5A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5-6.7V3h-4v1.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2.2 1l-7-3.6a3 3 0 0 0 0-1.4l7-3.6A3 3 0 1 0 15 6.5l-7 3.6a3 3 0 1 0 0 3.8l7 3.6A3 3 0 1 0 18 16z"/></symbol>
+  </svg>
+
+  <div class="app">
+    <nav class="sidebar" aria-label="Main">
+      <div class="brand"><svg><use href="#i-chart"/></svg> OpsDesk</div>
+      <ul>
+        <li><a href="#" aria-current="page"><svg><use href="#i-home"/></svg>Home</a></li>
+        <li><a href="#"><svg><use href="#i-chart"/></svg>Servers</a></li>
+        <li><a href="#"><svg><use href="#i-table"/></svg>Tickets</a></li>
+        <li><a href="#"><svg><use href="#i-users"/></svg>Team</a></li>
+      </ul>
+      <ul class="bottom">
+        <li><a href="#"><svg><use href="#i-gear"/></svg>Settings</a></li>
+        <li><a href="#"><svg><use href="#i-help"/></svg>Support</a></li>
+      </ul>
+    </nav>
+
+    <header class="topbar">
+      <label class="search"><svg><use href="#i-search"/></svg><span class="sr-only">Search</span><input type="search" placeholder="Search servers and tickets"></label>
+      <div class="user-mini">
+        <button class="icon-btn" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
+        <span class="avatar sm" aria-hidden="true">PD</span>
+        <span>Prince D.</span>
+      </div>
+      <div class="hello">
+        <span class="avatar" aria-hidden="true">PD</span>
+        <div><small>Good morning,</small><h1>Prince Deepak <span>(@prince)</span></h1></div>
+      </div>
+      <div class="buttons">
+        <button>New report</button>
+        <button>Upload data</button>
+        <button>Share</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="reports">
+        <h2>Your reports</h2>
+        <div class="report-grid">
+          <article class="report"><h3>Server uptime</h3><p>Uptime, response time and restarts for all 12 servers, updated every hour.</p><div class="tools"><button aria-label="Favourite"><svg><use href="#i-star"/></svg></button><button aria-label="Watch"><svg><use href="#i-eye"/></svg></button><button aria-label="Share"><svg><use href="#i-share"/></svg></button></div></article>
+          <article class="report"><h3>Helpdesk tickets</h3><p>Open, in-progress and closed tickets, with the average time to fix.</p><div class="tools"><button aria-label="Favourite"><svg><use href="#i-star"/></svg></button><button aria-label="Watch"><svg><use href="#i-eye"/></svg></button><button aria-label="Share"><svg><use href="#i-share"/></svg></button></div></article>
+          <article class="report"><h3>Backup status</h3><p>Last successful backup for every database, and which ones need attention.</p><div class="tools"><button aria-label="Favourite"><svg><use href="#i-star"/></svg></button><button aria-label="Watch"><svg><use href="#i-eye"/></svg></button><button aria-label="Share"><svg><use href="#i-share"/></svg></button></div></article>
+          <article class="report"><h3>Disk space forecast</h3><p>A simple moving-average forecast of storage use for the next four weeks.</p><div class="tools"><button aria-label="Favourite"><svg><use href="#i-star"/></svg></button><button aria-label="Watch"><svg><use href="#i-eye"/></svg></button><button aria-label="Share"><svg><use href="#i-share"/></svg></button></div></article>
+          <article class="report"><h3>Network traffic</h3><p>Traffic per building on the campus network, with peak hours highlighted.</p><div class="tools"><button aria-label="Favourite"><svg><use href="#i-star"/></svg></button><button aria-label="Watch"><svg><use href="#i-eye"/></svg></button><button aria-label="Share"><svg><use href="#i-share"/></svg></button></div></article>
+          <article class="report"><h3>Cloud costs</h3><p>Monthly cost of every cloud service: compute, storage and bandwidth.</p><div class="tools"><button aria-label="Favourite"><svg><use href="#i-star"/></svg></button><button aria-label="Watch"><svg><use href="#i-eye"/></svg></button><button aria-label="Share"><svg><use href="#i-share"/></svg></button></div></article>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section>
+          <h2>Announcements</h2>
+          <div class="panel">
+            <article><h3>New monitoring agent</h3><p>Version 2.1 sends an alert when a disk is more than 90% full.</p></article>
+            <article><h3>Maintenance on Sunday</h3><p>The workspace will be offline from 02:00 to 03:00.</p></article>
+            <article><h3>Security update</h3><p>All laptops will get the November security patches on Friday.</p></article>
+          </div>
+        </section>
+        <section>
+          <h2>Trending</h2>
+          <div class="panel trending">
+            <p><span class="avatar xs" style="background:#91650e">AK</span><span>@anna<br><small>Linux server checklist</small></span></p>
+            <p><span class="avatar xs" style="background:#ab7200">JB</span><span>@juris<br><small>Wi-Fi heat map</small></span></p>
+            <p><span class="avatar xs" style="background:#1f6f97">MS</span><span>@maria<br><small>Password policy 2026</small></span></p>
+            <p><span class="avatar xs" style="background:#be123c">RN</span><span>@rahul<br><small>Task reminder bot</small></span></p>
+          </div>
+        </section>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>

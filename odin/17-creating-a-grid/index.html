@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 17: Creating a Grid – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .g17{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));grid-auto-rows:70px;gap:10px}.g17 div{background:#db1866;color:#fff;border-radius:10px;padding:10px;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 17 of 20</p>
+      <h1>Creating a Grid</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>This lesson covers how to define grid tracks: fixed sizes, the fr unit, repeat(), minmax(), and the difference between the explicit grid (tracks you define) and the implicit grid (tracks the browser creates for extra items).</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>fr shares the free space: 1fr 2fr gives the second column twice as much.</li>
+        <li>repeat(4, 1fr) is short for 1fr 1fr 1fr 1fr.</li>
+        <li>grid-auto-rows sizes rows the browser adds automatically.</li>
+        <li>repeat(auto-fit, minmax(150px, 1fr)) makes a responsive grid without media queries.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="g17">
+          <div>Riga</div><div>Kochi</div><div>Tallinn</div>
+          <div>Vilnius</div><div>Delhi</div><div>Helsinki</div>
+        </div>
+        <p><small>Resize the window – columns appear and disappear automatically.</small></p>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;g17&quot;&gt;
+  &lt;div&gt;Riga&lt;/div&gt;&lt;div&gt;Kochi&lt;/div&gt;&lt;div&gt;Tallinn&lt;/div&gt;
+  &lt;div&gt;Vilnius&lt;/div&gt;&lt;div&gt;Delhi&lt;/div&gt;&lt;div&gt;Helsinki&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;small&gt;Resize the window – columns appear and disappear automatically.&lt;/small&gt;&lt;/p&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.g17{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));grid-auto-rows:70px;gap:10px}
+.g17 div{background:#db1866;color:#fff;border-radius:10px;padding:10px;font-size:.9rem}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>What is the implicit grid?</summary><p>Rows or columns the browser creates when there are more items than defined tracks.</p></details>
+      <details><summary>What does minmax(130px, 1fr) mean?</summary><p>A track is at least 130px and can grow to share the free space.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../16-introduction-to-grid/index.html">← Introduction to Grid</a><a href="../18-positioning-grid-elements/index.html">Positioning Grid Elements →</a></nav>
+  </main>
+</body>
+</html>

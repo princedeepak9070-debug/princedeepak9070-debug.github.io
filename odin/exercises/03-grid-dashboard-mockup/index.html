@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid dashboard mock-up – Grid exercise – Prince</title>
+  <style>
+    /* Task: rebuild a full page mock-up using only CSS Grid for layout
+       (no flexbox, no floats): a top bar, a hero, three feature cards,
+       a wide chart area with a side panel, and a footer. */
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Segoe UI", sans-serif; color: #220d18; background: #faf6f7; }
+    .page {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-auto-rows: minmax(60px, auto);
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .page > * { background: #fff; border: 1px solid #ede5e8; border-radius: 14px; padding: 16px; }
+    .bar    { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; background: #220d18; color: #fff; }
+    .bar nav { justify-self: end; display: grid; grid-auto-flow: column; gap: 16px; }
+    .hero   { grid-column: 1 / -1; background: linear-gradient(135deg, #db1866, #91650e); color: #fff; min-height: 160px; display: grid; align-content: center; }
+    .hero h1 { margin: 0 0 6px; }
+    .card   { grid-column: span 2; }
+    .chart  { grid-column: 1 / 5; grid-row: span 2; display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: 8px; min-height: 230px; }
+    .chart span { background: #db1866; border-radius: 6px 6px 0 0; }
+    .side   { grid-column: 5 / -1; }
+    .footer { grid-column: 1 / -1; text-align: center; color: #6a515b; }
+    @media (max-width: 760px) {
+      .card, .chart, .side { grid-column: 1 / -1; }
+      .bar { grid-template-columns: 1fr; }
+      .bar nav { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="bar"><strong>StatusHub</strong><span></span>
+      <nav><a style="color:#f8efdc" href="#">Home</a><a style="color:#f8efdc" href="#">Pricing</a><a style="color:#f8efdc" href="#">Login</a></nav>
+    </header>
+    <section class="hero">
+      <h1>All your servers, one clear status page</h1>
+      <p>Add a server and watch its health in minutes.</p>
+    </section>
+    <article class="card"><h3>Connect</h3><p>Add servers by name or IP address.</p></article>
+    <article class="card"><h3>Explore</h3><p>Check CPU, memory and disk.</p></article>
+    <article class="card"><h3>Share</h3><p>Get an alert when something breaks.</p></article>
+    <section class="chart" aria-label="Example weekly chart">
+      <span style="height:40%"></span><span style="height:55%"></span><span style="height:35%"></span>
+      <span style="height:70%"></span><span style="height:60%"></span><span style="height:85%;background:#ab7200"></span><span style="height:50%"></span>
+    </section>
+    <aside class="side"><h3>This week</h3><p>Servers: 12<br>Alerts: 3<br>Uptime: 99.9%</p></aside>
+    <aside class="side"><h3>Busiest server</h3><p>web-01 – 61% CPU</p></aside>
+    <footer class="footer">Grid-only mock-up · Prince D. · 2026</footer>
+  </div>
+</body>
+</html>

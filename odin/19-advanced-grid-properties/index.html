@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 19: Advanced Grid Properties – Odin Intermediate HTML &amp; CSS – Prince</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Demo styles for this lesson */
+    .g19{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:60px;grid-auto-flow:dense;gap:8px;max-width:440px}.g19 div{background:#f6ecef;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#9c2957}.g19 .wide{grid-column:span 2;background:#db1866;color:#fff}.g19 .tall{grid-row:span 2;background:#ab7200;color:#fff}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html">Odin – Intermediate HTML &amp; CSS</a> › Lesson 19 of 20</p>
+      <h1>Advanced Grid Properties</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="box">
+      <h2>In my own words</h2>
+      <p>Extra Grid tools: auto-fit vs auto-fill, alignment of items and of the whole grid (justify/align-items and -content), grid-auto-flow: dense, and making whole layouts responsive by changing grid-template-areas in a media query.</p>
+      <h2>Key points</h2>
+      <ul class="points">
+        <li>auto-fill keeps empty tracks; auto-fit collapses them so items stretch.</li>
+        <li>justify-items / align-items align items inside their cells.</li>
+        <li>justify-content / align-content align the whole grid inside the container.</li>
+        <li>grid-auto-flow: dense fills gaps left by large items.</li>
+      </ul>
+    </section>
+    <section class="box">
+      <h2>Live practice</h2>
+      <div class="demo">
+        <div class="g19">
+          <div class="wide">Uptime</div><div>Users</div><div class="tall">Network map</div>
+          <div>CPU</div><div class="wide">Tickets</div><div>RAM</div><div>Disk</div>
+        </div>
+      </div>
+      <pre class="code"><code>&lt;div class=&quot;g19&quot;&gt;
+  &lt;div class=&quot;wide&quot;&gt;Uptime&lt;/div&gt;&lt;div&gt;Users&lt;/div&gt;&lt;div class=&quot;tall&quot;&gt;Network map&lt;/div&gt;
+  &lt;div&gt;CPU&lt;/div&gt;&lt;div class=&quot;wide&quot;&gt;Tickets&lt;/div&gt;&lt;div&gt;RAM&lt;/div&gt;&lt;div&gt;Disk&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <pre class="code"><code>/* CSS */
+.g19{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:60px;grid-auto-flow:dense;gap:8px;max-width:440px}
+.g19 div{background:#f6ecef;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#9c2957}
+.g19 .wide{grid-column:span 2;background:#db1866;color:#fff}
+.g19 .tall{grid-row:span 2;background:#ab7200;color:#fff}</code></pre>
+    </section>
+    <section class="box">
+      <h2>Check yourself</h2>
+      <details><summary>auto-fill vs auto-fit?</summary><p>Both create as many tracks as fit; auto-fit removes empty ones so items stretch to fill the row.</p></details>
+      <details><summary>What does place-items: center do?</summary><p>It centres items both horizontally and vertically inside their grid cells.</p></details>
+    </section>
+    <nav class="pager" aria-label="Lesson navigation"><a href="../18-positioning-grid-elements/index.html">← Positioning Grid Elements</a><a href="../20-using-flexbox-and-grid/index.html">Using Flexbox and Grid →</a></nav>
+  </main>
+</body>
+</html>
