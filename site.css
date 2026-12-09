@@ -235,3 +235,11 @@ code, kbd, pre { font-family: var(--mono); }
 .hw-out img { border-radius: 10px; border: 1px solid var(--line); }
 .hw-out figcaption { margin-top: 8px; }
 @media (max-width: 860px) { .two-col, .pres, .hw-grid { grid-template-columns: 1fr; } }
+.cert-h { margin: 46px 0 6px; font-size: 1.5rem; }
+.cert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 16px; }
+.cert { display: block; padding: 10px; text-decoration: none; color: inherit; transition: transform .2s; }
+.cert:hover { transform: translateY(-3px); }
+.cert img { width: 100%; height: auto; display: block; border-radius: 6px; }
+.cert span { display: block; margin-top: 8px; font-size: .88rem; font-weight: 600; }
+@media (max-width: 1100px) { .cert-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
