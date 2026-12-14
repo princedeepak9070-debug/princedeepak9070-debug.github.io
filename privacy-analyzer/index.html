@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Digital Footprint &amp; Privacy Risk Analyzer – working model · Prince Deepak</title>
+  <meta name="description" content="Working model of Prince Deepak's project idea: check your own digital footprint, get a privacy risk score and a step-by-step plan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="#start"><span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+      <span><b>Privacy Risk Analyzer</b><small>AI digital footprint check-up</small></span></a>
+    <div class="score-chip" id="scoreChip" title="Your current privacy risk score"><span>Risk</span><b id="chipScore">–</b></div>
+    <div class="ai-chip" id="aiChip" role="status" aria-live="polite"><span class="dot"></span><span id="aiText">AI: starting…</span></div>
+  </header>
+
+  <nav class="steps" aria-label="Check-up steps">
+    <a href="#start" data-tab="start"><i>0</i>Start</a>
+    <a href="#verify" data-tab="verify"><i>1</i>Verify</a>
+    <a href="#breaches" data-tab="breaches"><i>2</i>Breaches</a>
+    <a href="#usernames" data-tab="usernames"><i>3</i>Usernames</a>
+    <a href="#uploads" data-tab="uploads"><i>4</i>Photos &amp; data</a>
+    <a href="#report" data-tab="report"><i>5</i>Report &amp; plan</a>
+  </nav>
+
+  <main id="main">
+    <!-- START -->
+    <section class="view" id="view-start">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Working model · Web Technologies project idea · 11.11.2026</p>
+          <h1>See what the internet knows about you – <span>and fix it step by step.</span></h1>
+          <p class="lead">A calm privacy check-up for <b>your own</b> online life: data breaches, leaked passwords, forgotten accounts, GPS positions in your photos and personal data in your old posts. You get a risk score from 0 to 100 with a reason for every point – and an ordered plan to bring it down.</p>
+          <div class="row">
+            <button class="btn" type="button" id="demoBtn">Try with demo data</button>
+            <a class="btn ghost" href="#verify">Start my own check</a>
+          </div>
+          <p class="small">Demo data belongs to a made-up person (“Demo Student”). Nothing is saved: closing this tab deletes everything.</p>
+        </div>
+        <div class="card rules">
+          <h2>Only for yourself</h2>
+          <ul class="ticks">
+            <li>Scans start only after you confirm your own email.</li>
+            <li>No search by name or face – it cannot be used to look up other people.</li>
+            <li>Passwords never leave this computer – only 5 characters of their hash are sent.</li>
+            <li>Photos and files are read in the browser and never uploaded.</li>
+            <li>The AI only explains findings with evidence – it never changes your accounts.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid4">
+        <article class="card step"><span class="num">1</span><h3>Find</h3><p>Breaches for your email, leaked passwords (k-anonymity) and public accounts for your usernames.</p></article>
+        <article class="card step"><span class="num">2</span><h3>Detect</h3><p>Rules + an AI model find phone numbers, addresses, birthdays, schools and names in text; the EXIF reader finds GPS in photos.</p></article>
+        <article class="card step"><span class="num">3</span><h3>Score</h3><p>Every finding has points and a level. They add up to one risk score from 0 to 100.</p></article>
+        <article class="card step"><span class="num">4</span><h3>Fix</h3><p>An ordered plan, clean photo copies and GDPR deletion letters. Tick a step and the score drops.</p></article>
+      </div>
+      <div class="card ai-info">
+        <h2>About the AI in this demo</h2>
+        <p>Personal data in text is found by fixed rules (phone, email, birth date, address, IBAN, card and personal code) and by an AI model that runs <b>inside your browser</b> with <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener">Transformers.js</a>: <code>Xenova/bert-base-NER</code> recognises names of people, places and organisations such as schools. The first visit downloads about 110 MB once; after that the browser cache is used.</p>
+        <div class="progress" aria-hidden="true"><div id="aiBar"></div></div>
+        <p class="small" id="aiDetail">Waiting…</p>
+      </div>
+    </section>
+
+    <!-- VERIFY -->
+    <section class="view" id="view-verify" hidden>
+      <p class="eyebrow">Step 1</p><h1>Confirm that the email is yours</h1>
+      <p class="lead">The check-up only works for the owner of the email. We send a one-time code; only after you type it in, the scans start.</p>
+      <div class="two">
+        <form class="card form" id="verifyForm" novalidate>
+          <label>Your email<input name="email" type="email" required placeholder="you@example.com" autocomplete="email"></label>
+          <button class="btn" type="submit" id="sendCode">Send code</button>
+          <div id="codeBox" hidden>
+            <label>6-digit code<input name="code" inputmode="numeric" maxlength="6" placeholder="123456" autocomplete="one-time-code"></label>
+            <button class="btn" type="button" id="checkCode">Confirm</button>
+          </div>
+          <p class="error" id="verifyErr" role="alert"></p>
+        </form>
+        <div>
+          <div class="card inbox" id="inbox" hidden>
+            <p class="small">📬 Demo inbox – in the real app this arrives by email</p>
+            <p><b>From:</b> Privacy Risk Analyzer<br><b>Subject:</b> Your check-up code</p>
+            <p class="code-big" id="inboxCode">––––––</p>
+            <p class="small">The code is valid for 10 minutes. If you did not ask for it, ignore this email.</p>
+          </div>
+          <div class="note ok" id="verified" hidden>✓ Email confirmed: <b id="verifiedEmail"></b>. You can now run the checks. <a href="#breaches">Continue →</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BREACHES -->
+    <section class="view" id="view-breaches" hidden>
+      <p class="eyebrow">Step 2</p><h1>Data breaches and leaked passwords</h1>
+      <div class="locked" hidden>🔒 Confirm your email in step 1 first.</div>
+      <div class="two">
+        <div class="card">
+          <h2>Breaches for <span id="brEmail">your email</span></h2>
+          <div id="breachList"></div>
+          <details class="small more"><summary>How this works in the full version</summary>
+            The backend calls the Have I Been Pwned API for the verified email (it needs a paid API key, so a browser-only demo cannot call it). Here, the demo email shows two made-up breaches; for your own email, check <a href="https://haveibeenpwned.com" target="_blank" rel="noopener">haveibeenpwned.com</a> and add what you find.</details>
+          <form class="inline" id="addBreach"><input name="site" placeholder="Site, e.g. OldForum" aria-label="Breached site"><input name="year" placeholder="Year" inputmode="numeric" maxlength="4" aria-label="Year"><button class="btn sm ghost" type="submit">Add breach</button></form>
+        </div>
+        <div class="card">
+          <h2>Is my password leaked?</h2>
+          <form id="pwForm" class="form" autocomplete="off">
+            <label>Password to test<input name="pw" type="password" autocomplete="off" placeholder="type a password you use"></label>
+            <div class="row"><button class="btn" type="submit">Check safely</button><button class="btn ghost" type="button" id="demoPw">Use a demo password</button></div>
+          </form>
+          <div id="pwResult" aria-live="polite"></div>
+          <div class="kanon">
+            <b>k-anonymity – why this is safe</b>
+            <ol><li>Your browser makes a SHA-1 hash of the password.</li><li>Only the <b>first 5 characters</b> of the hash are sent to Pwned Passwords.</li><li>The service answers with ~800 hash endings that start the same way.</li><li>Your browser compares them locally. The password and the full hash never leave this computer.</li></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USERNAMES -->
+    <section class="view" id="view-usernames" hidden>
+      <p class="eyebrow">Step 3</p><h1>Where do my usernames have public accounts?</h1>
+      <div class="locked" hidden>🔒 Confirm your email in step 1 first.</div>
+      <form class="card inline wide" id="userForm">
+        <input name="u" placeholder="one of your usernames (max 3)" aria-label="Username" autocomplete="off">
+        <button class="btn" type="submit">Check</button>
+        <span class="small" id="userCount">0 / 3 usernames</span>
+      </form>
+      <div id="userResults"></div>
+      <details class="small more"><summary>How this works in the full version</summary>The backend asks each site for the profile page (list from the open-source WhatsMyName project) and reads the answer. Browsers block these requests for security reasons (CORS), so this demo shows made-up results for the demo username; for your own usernames it gives you the links and you mark what you find.</details>
+    </section>
+
+    <!-- UPLOADS -->
+    <section class="view" id="view-uploads" hidden>
+      <p class="eyebrow">Step 4</p><h1>Photos and data exports</h1>
+      <div class="locked" hidden>🔒 Confirm your email in step 1 first.</div>
+      <div class="two even">
+        <div class="card">
+          <h2>Photos – hidden GPS and device data</h2>
+          <label class="drop" id="photoDrop"><input type="file" id="photoInput" accept="image/jpeg" multiple><span><b>Choose JPEG photos</b> or drop them here</span><small>Read in your browser – never uploaded</small></label>
+          <div id="photoList"></div>
+        </div>
+        <div class="card">
+          <h2>Text – old posts, bios and data exports</h2>
+          <label class="drop small-drop"><input type="file" id="textInput" accept=".json,.txt,.html,.csv"><span><b>Choose a data export</b> (.json / .txt / .html)</span><small>e.g. Instagram “Download your information”</small></label>
+          <label class="form"><span class="small">…or paste text</span><textarea id="textArea" rows="5" placeholder="Paste an old bio or posts here"></textarea></label>
+          <button class="btn" type="button" id="scanText">Scan text</button>
+          <div id="textResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section class="view" id="view-report" hidden>
+      <div class="report-head">
+        <div class="gauge" id="gauge" role="img" aria-label="Risk score"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="track"/><circle cx="60" cy="60" r="50" class="val" id="gaugeVal"/></svg><div><b id="gScore">0</b><span id="gLevel">no data</span></div></div>
+        <div>
+          <p class="eyebrow">Step 5 · Report</p>
+          <h1>Your privacy risk report</h1>
+          <p class="lead small" id="reportSummary">Run the checks in steps 2–4 to see your findings.</p>
+          <p class="small" id="progressLine"></p>
+        </div>
+      </div>
+      <div class="two even">
+        <div>
+          <h2>Findings</h2>
+          <div id="findings"></div>
+          <p class="small">How the score is built: each finding has points (e.g. leaked password 25, home location 20, phone 15). Findings combine like risks – each one adds its share of the risk that is left – so the total stays between 0 and 100 and every fix lowers it.</p>
+        </div>
+        <div>
+          <h2>Your plan – do it in this order</h2>
+          <div id="plan"></div>
+          <div class="card gdpr">
+            <h3>GDPR letter generator</h3>
+            <p class="small">Ask a company to delete an old account and your data (GDPR Article 17) or to send you a copy (Article 15).</p>
+            <div class="pair">
+              <label>Company<input id="gCompany" placeholder="e.g. OldGameForum"></label>
+              <label>Request<select id="gType"><option value="17">Delete my data (Art. 17)</option><option value="15">Send me my data (Art. 15)</option></select></label>
+            </div>
+            <label>Your name<input id="gName" placeholder="your full name"></label>
+            <textarea id="gText" rows="9" readonly aria-label="Letter text"></textarea>
+            <button class="btn sm ghost" type="button" id="gCopy">Copy letter</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Working model of the project idea by <a href="../index.html">Prince Deepak</a> · Web Technologies 2026 · <a href="../assets/pdf/AI_Digital_Footprint_Presentation.pdf">slides</a> · <a href="../assets/pdf/AI_Digital_Footprint_Project_Idea.pdf">idea document</a></p>
+    <p class="small">Demo only: breach and username results for the demo account are made up; the password check uses the real Pwned Passwords API with k-anonymity.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

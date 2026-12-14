@@ -1,0 +1,38 @@
+{
+  "profile_user": [
+    {
+      "string_map_data": {
+        "Name": {
+          "value": "Demo Student"
+        },
+        "Username": {
+          "value": "demo_student_04"
+        },
+        "Email": {
+          "value": "demo.student@example.com"
+        },
+        "Bio": {
+          "value": "IT student in Riga | call me: +371 2000 0000 | born 14.05.2004"
+        }
+      }
+    }
+  ],
+  "posts": [
+    {
+      "caption": "Finally moved into my new flat at 12 Example iela, LV-1010 Riga!",
+      "date": "2025-09-01"
+    },
+    {
+      "caption": "First day at Sunrise Technical College with Anna Berzina",
+      "date": "2025-09-03"
+    },
+    {
+      "caption": "Sunday in the park again",
+      "date": "2026-05-10"
+    },
+    {
+      "caption": "Happy birthday to me!",
+      "date": "2026-05-14"
+    }
+  ]
+}
